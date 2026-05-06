@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-key="video_page_title">Վիդեո Մոնտաժ — Պրոֆեսիոնալ Էդիթինգ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./app.css">
+    <style>
+        /* Floating particles */
+        .particle {
+            position: absolute;
+            width: 2px; height: 2px;
+            background: var(--gold);
+            border-radius: 50%;
+            opacity: 0;
+            animation: particleFly var(--dur, 6s) var(--delay, 0s) ease-in-out infinite;
+        }
+        @keyframes particleFly {
+            0%   { opacity: 0; transform: translateY(0) translateX(0); }
+            20%  { opacity: 0.7; }
+            80%  { opacity: 0.4; }
+            100% { opacity: 0; transform: translateY(-140px) translateX(var(--drift, 20px)); }
+        }
+
+        /* Testimonial strip */
+        .testimonial-strip {
+            background: var(--navy);
+            border-top: 1px solid var(--white-20);
+            border-bottom: 1px solid var(--white-20);
+            padding: 60px 0;
+        }
+        .testimonial-strip blockquote {
+            max-width: 680px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 0 40px;
+        }
+        .testimonial-strip blockquote p {
+            font-family: var(--font-display);
+            font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+            font-weight: 300;
+            font-style: italic;
+            color: var(--white);
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+        .testimonial-strip blockquote cite {
+            font-size: 0.78rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-style: normal;
+            font-weight: 600;
+        }
+        .quote-mark {
+            font-family: var(--font-display);
+            font-size: 5rem;
+            line-height: 0.6;
+            color: var(--gold);
+            opacity: 0.3;
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        /* Software tags */
+        .software-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 30px;
+        }
+        .software-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 16px;
+            background: var(--white-10);
+            border: 1px solid var(--white-20);
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--white-60);
+            letter-spacing: 0.04em;
+            transition: var(--transition);
+        }
+        .software-tag i { color: var(--gold); font-size: 0.85rem; }
+        .software-tag:hover {
+            background: var(--gold-dim);
+            border-color: rgba(201,168,76,0.3);
+            color: var(--white);
+        }
+
+        /* Trust line */
+        .trust-line {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 28px;
+            font-size: 0.8rem;
+            color: var(--white-60);
+            font-weight: 400;
+            position: relative;
+            z-index: 1;
+            flex-wrap: wrap;
+        }
+        .trust-line span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .trust-line i { color: var(--gold); font-size: 0.9rem; }
+
+        /* Footer */
+        .page-footer {
+            background: var(--navy);
+            border-top: 1px solid var(--white-20);
+            padding: 32px 0;
+            text-align: center;
+        }
+        .page-footer p {
+            font-size: 0.78rem;
+            color: var(--white-60);
+            letter-spacing: 0.1em;
+        }
+        .page-footer a { color: var(--gold); text-decoration: none; }
+    </style>
+</head>
+<body class="Video">
+
+<section class="details-section">
+    <div class="container column">
+
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">Ավարտված Նախագիծ</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">4K</div>
+                <div class="stat-label">Մաքս. Որակ</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">48h</div>
+                <div class="stat-label">Ստանդարտ Հանձնում</div>
+            </div>
+        </div>
+
+        <div class="details-grid">
+            <div class="details-content">
+                <p class="section-label">Մեր Մոտեցումը</p>
+                <h2 data-key="video_how_h2">Ինչպե՞ս ենք մենք<br>մոնտաժում</h2>
+                <p data-key="video_how_p">
+                    Մենք վերածում ենք հում կադրերը պրոֆեսիոնալ հոլովակների՝ օգտագործելով ժամանակակից էֆեկտներ, ձայնային լուծումներ և կինոյի տեխնիկաներ:
+                </p>
+
+                <ul class="check-list">
+                    <li data-key="video_li_1">
+                        <i class="fas fa-cut"></i>
+                        Կադրերի ճիշտ ընտրություն և դինամիկ կտրում
+                    </li>
+                    <li data-key="video_li_2">
+                        <i class="fas fa-palette"></i>
+                        Գունային շտկում (Color Grading)
+                    </li>
+                    <li data-key="video_li_3">
+                        <i class="fas fa-music"></i>
+                        Ձայնային էֆեկտներ և երաժշտական ձևավորում
+                    </li>
+                    <li data-key="video_li_4">
+                        <i class="fas fa-magic"></i>
+                        Տեքստային անիմացիաներ և հատուկ էֆեկտներ
+                    </li>
+                </ul>
+
+                <div class="software-tags">
+                    <span class="software-tag"><i class="fas fa-check-circle"></i> Premiere Pro</span>
+                    <span class="software-tag"><i class="fas fa-check-circle"></i> After Effects</span>
+                    <span class="software-tag"><i class="fas fa-check-circle"></i> DaVinci Resolve</span>
+                    <span class="software-tag"><i class="fas fa-check-circle"></i> Final Cut Pro</span>
+                </div>
+            </div>
+
+            <div class="details-image">
+                <div class="icon-frame">
+                    <i class="fas fa-film big-icon video-icon"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="gold-divider"><span>Ստեղծագործական Գործընթաց</span></div>
+
+    </div>
+</section>
+
+
+<!-- PROCESS -->
+<section class="process-section">
+    <div class="container column">
+        <div class="process-grid">
+            <div class="process-step">
+                <div class="step-num">01</div>
+                <div class="step-icon"><i class="fas fa-comments"></i></div>
+                <h4>Հաճախորդի Բրիֆ</h4>
+                <p>Ստանում ենք ձեր նյութը, նպատակն ու ոճի ուղեցույցները:</p>
+            </div>
+            <div class="process-step">
+                <div class="step-num">02</div>
+                <div class="step-icon"><i class="fas fa-scissors"></i></div>
+                <h4>Ռաֆ Կտրում</h4>
+                <p>Ընտրում ենք լավագույն կադրերը և կառուցում կատողական ընթացքը:</p>
+            </div>
+            <div class="process-step">
+                <div class="step-num">03</div>
+                <div class="step-icon"><i class="fas fa-sliders-h"></i></div>
+                <h4>Color &amp; Sound</h4>
+                <p>Կիրառում ենք կոլոր-գրեյդինգ, ձայնային դիզայն և երաժշտություն:</p>
+            </div>
+            <div class="process-step">
+                <div class="step-num">04</div>
+                <div class="step-icon"><i class="fas fa-paper-plane"></i></div>
+                <h4>Հանձնում</h4>
+                <p>Մատակարարում ենք ձեզ ցանկացած ֆորմատով՝ 4K / 1080p / Web:</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- TESTIMONIAL -->
+<section class="testimonial-strip">
+    <blockquote>
+        <span class="quote-mark">"</span>
+        <p>Նրանց մոնտաժը ոչ թե պարզապես հոլովակ էր — դա կարճ կինո էր: Հաճախորդները շատ ոգևորված արձագանքեցին:</p>
+        <cite>— Արման Ս., Բրենդ Դիրեկտոր, Yerevan</cite>
+    </blockquote>
+</section>
+
+
+<!-- ACTION BOX -->
+<section class="details-section" style="padding:80px 0;">
+    <div class="container column">
+        <div class="action-box">
+            <h3 data-key="video_action_h3">
+                Ցանկանո՞ւմ եք <em>առաջ անցնել</em><br>մրցակիցներից
+            </h3>
+            <p class="sub">
+                Անվճար խորհրդատվություն՝ 30 րոպե: Քննարկենք ձեր նախագիծը:
+            </p>
+            <div class="btn-group">
+                <a href="index.html#contact" class="btn-primary" data-key="free_consult">
+                    <span><i class="fas fa-calendar-check"></i> Անվճար Խորհրդատվություն</span>
+                </a>
+                <a href="./index.html" class="btn-secondary" data-key="back_to_services">
+                    <i class="fas fa-arrow-left"></i> Ծառայություններ
+                </a>
+            </div>
+            <div class="trust-line">
+                <span><i class="fas fa-shield-alt"></i> Անվճար Բրիֆ</span>
+                <span><i class="fas fa-clock"></i> 48h Հանձնում</span>
+                <span><i class="fas fa-redo"></i> Անսահման Revisions</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="page-footer">
+    <div class="container column">
+        <p>© 2025 Վիդեո Մոնտաժ Studio — <a href="./index.html">Հիմնական Էջ</a></p>
+    </div>
+</footer>
+
+<script src="languauge.js"></script>
+</body>
+</html>

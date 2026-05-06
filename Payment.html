@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Վճարման Պայմաններ — Payment Terms</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="./Web.css">
+    <style>
+        /* ═══════════════════════════════════════
+           CSS VARIABLES — DARK LUXURY PALETTE
+        ═══════════════════════════════════════ */
+        :root {
+            --midnight:    #050d1a;
+            --midnight-2:  #080f20;
+            --midnight-3:  #0c1528;
+            --navy-light:  #111d35;
+            --navy-border: #1a2840;
+            --gold:        #c9a84c;
+            --gold-light:  #e8c97a;
+            --gold-pale:   #f5e6b8;
+            --gold-dim:    rgba(201, 168, 76, 0.15);
+            --gold-glow:   rgba(201, 168, 76, 0.06);
+            --white:       #ffffff;
+            --off-white:   #e8e4dc;
+            --silver:      #8a9ab5;
+            --silver-dim:  #4a5a72;
+            --text-body:   #b0bdd4;
+            --radius-sm:   8px;
+            --radius-md:   16px;
+            --radius-lg:   28px;
+            --transition:  0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* ═══════════════════════════════════════
+           RESET & BASE
+        ═══════════════════════════════════════ */
+        *, *::before, *::after {
+            margin: 0; padding: 0;
+            box-sizing: border-box;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--midnight);
+            color: var(--off-white);
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 300;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: var(--midnight); }
+        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+        /* ═══════════════════════════════════════
+           AMBIENT BACKGROUND NOISE + ORBS
+        ═══════════════════════════════════════ */
+        .bg-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .bg-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.18;
+            animation: orbFloat 20s ease-in-out infinite;
+        }
+
+        .bg-orb-1 {
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, #c9a84c, transparent 70%);
+            top: -200px; right: -100px;
+            animation-delay: 0s;
+        }
+        .bg-orb-2 {
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, #0a2a6e, transparent 70%);
+            bottom: 10%; left: -150px;
+            animation-delay: -8s;
+            opacity: 0.3;
+        }
+        .bg-orb-3 {
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, #c9a84c, transparent 70%);
+            bottom: 30%; right: 10%;
+            animation-delay: -14s;
+            opacity: 0.1;
+        }
+
+        @keyframes orbFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33%       { transform: translate(30px, -40px) scale(1.05); }
+            66%       { transform: translate(-20px, 20px) scale(0.97); }
+        }
+
+        /* Grain overlay */
+        .bg-canvas::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        /* ═══════════════════════════════════════
+           NAVIGATION HEADER
+        ═══════════════════════════════════════ */
+        .site-nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(5, 13, 26, 0.7);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+        }
+
+        .nav-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--white);
+            text-decoration: none;
+            letter-spacing: 0.05em;
+        }
+
+        .nav-logo span {
+            color: var(--gold);
+        }
+
+        .nav-back {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.8rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--silver);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .nav-back:hover { color: var(--gold-light); }
+        .nav-back i { font-size: 0.7rem; transition: var(--transition); }
+        .nav-back:hover i { transform: translateX(-4px); }
+
+        /* ═══════════════════════════════════════
+           HERO SECTION
+        ═══════════════════════════════════════ */
+        .payment-hero {
+            position: relative;
+            z-index: 1;
+            padding: 180px 60px 100px;
+            text-align: center;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.72rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 28px;
+            opacity: 0;
+            animation: fadeUp 0.8s ease forwards 0.2s;
+        }
+
+        .hero-eyebrow::before,
+        .hero-eyebrow::after {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold));
+        }
+        .hero-eyebrow::after {
+            background: linear-gradient(90deg, var(--gold), transparent);
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3rem, 7vw, 6rem);
+            font-weight: 300;
+            line-height: 1.05;
+            color: var(--white);
+            margin-bottom: 24px;
+            opacity: 0;
+            animation: fadeUp 0.9s ease forwards 0.4s;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--gold-light);
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
+            color: var(--text-body);
+            max-width: 500px;
+            margin: 0 auto 60px;
+            line-height: 1.8;
+            opacity: 0;
+            animation: fadeUp 0.9s ease forwards 0.6s;
+        }
+
+        /* Gold divider */
+        .gold-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 80px;
+            opacity: 0;
+            animation: fadeUp 0.9s ease forwards 0.7s;
+        }
+
+        .gold-divider::before,
+        .gold-divider::after {
+            content: '';
+            flex: 1;
+            max-width: 120px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold));
+        }
+        .gold-divider::after {
+            background: linear-gradient(90deg, var(--gold), transparent);
+        }
+
+        .divider-diamond {
+            width: 8px; height: 8px;
+            background: var(--gold);
+            transform: rotate(45deg);
+            flex-shrink: 0;
+        }
+
+        /* ═══════════════════════════════════════
+           PAYMENT CARDS GRID
+        ═══════════════════════════════════════ */
+        .payment-section {
+            position: relative;
+            z-index: 1;
+            padding: 0 60px 100px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            max-width: 1180px;
+            margin: 0 auto 80px;
+        }
+
+        .method-card {
+            position: relative;
+            background: var(--midnight-3);
+            border: 1px solid var(--navy-border);
+            border-radius: var(--radius-lg);
+            padding: 48px 40px;
+            overflow: hidden;
+            transition: var(--transition);
+            /* cursor: default; */
+            opacity: 0;
+            animation: fadeUp 0.9s ease forwards;
+        }
+
+        .method-card:nth-child(1) { animation-delay: 0.3s; }
+        .method-card:nth-child(2) { animation-delay: 0.5s; }
+        .method-card:nth-child(3) { animation-delay: 0.7s; }
+
+        /* Shimmer border on hover */
+        .method-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: var(--radius-lg);
+            padding: 1px;
+            background: linear-gradient(135deg, transparent 40%, rgba(201,168,76,0.5), transparent 60%);
+            -webkit-mas: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .method-card:hover::before { opacity: 1; }
+
+        /* Top gold accent bar */
+        .method-card::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .method-card:hover::after,
+        .method-card.featured::after { opacity: 1; }
+
+        .method-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(201, 168, 76, 0.3);
+            background: var(--navy-light);
+            box-shadow: 0 32px 64px rgba(0,0,0,0.4), 0 0 0 1px rgba(201,168,76,0.1);
+        }
+
+        /* FEATURED card */
+        .method-card.featured {
+            background: linear-gradient(145deg, #0e1d3a 0%, #0c1528 100%);
+            border-color: rgba(201, 168, 76, 0.4);
+            box-shadow: 0 20px 60px rgba(201,168,76,0.08), 0 0 0 1px rgba(201,168,76,0.15);
+        }
+
+        .featured-badge {
+            position: absolute;
+            top: 24px; right: 24px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: var(--midnight);
+            font-size: 0.62rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border-radius: 100px;
+        }
+
+        .card-icon-wrap {
+            width: 60px; height: 60px;
+            background: var(--gold-dim);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 28px;
+            transition: var(--transition);
+        }
+
+        .method-card:hover .card-icon-wrap,
+        .method-card.featured .card-icon-wrap {
+            background: linear-gradient(135deg, rgba(201,168,76,0.25), rgba(201,168,76,0.1));
+            box-shadow: 0 0 0 1px rgba(201,168,76,0.3);
+        }
+
+        .card-icon-wrap i {
+            font-size: 1.4rem;
+            color: var(--gold);
+        }
+
+        .card-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--silver-dim);
+            margin-bottom: 10px;
+        }
+
+        .method-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--white);
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .method-card p {
+            font-size: 0.9rem;
+            color: var(--text-body);
+            line-height: 1.75;
+            margin-bottom: 32px;
+        }
+
+        .card-highlight {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.78rem;
+            color: var(--gold-light);
+            letter-spacing: 0.05em;
+            padding-top: 24px;
+            border-top: 1px solid rgba(201,168,76,0.12);
+        }
+
+        .card-highlight i { font-size: 0.7rem; }
+
+        /* ═══════════════════════════════════════
+           PROCESS TIMELINE
+        ═══════════════════════════════════════ */
+        .process-section {
+            position: relative;
+            z-index: 1;
+            max-width: 1180px;
+            margin: 0 auto 100px;
+            padding: 0 60px;
+        }
+
+        .section-label {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-label h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.4rem;
+            font-weight: 300;
+            color: var(--white);
+        }
+
+        .section-label h3 em {
+            font-style: italic;
+            color: var(--gold-light);
+        }
+
+        .section-label p {
+            font-size: 0.85rem;
+            color: var(--silver);
+            margin-top: 8px;
+            letter-spacing: 0.05em;
+        }
+
+        .process-timeline {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0;
+            position: relative;
+        }
+
+        /* Connecting line */
+        .process-timeline::before {
+            content: '';
+            position: absolute;
+            top: 36px;
+            left: calc(16.67% + 18px);
+            right: calc(16.67% + 18px);
+            height: 1px;
+            background: linear-gradient(90deg, var(--gold) 0%, rgba(201,168,76,0.3) 50%, var(--gold) 100%);
+        }
+
+        .process-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 0 30px;
+            position: relative;
+            opacity: 0;
+            animation: fadeUp 0.8s ease forwards;
+        }
+
+        .process-step:nth-child(1) { animation-delay: 0.2s; }
+        .process-step:nth-child(2) { animation-delay: 0.4s; }
+        .process-step:nth-child(3) { animation-delay: 0.6s; }
+
+        .step-node {
+            width: 72px; height: 72px;
+            border-radius: 50%;
+            background: var(--midnight-3);
+            border: 1px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 28px;
+            position: relative;
+            z-index: 1;
+            transition: var(--transition);
+        }
+
+        .step-node:hover {
+            background: var(--gold-dim);
+            box-shadow: 0 0 30px rgba(201,168,76,0.2);
+        }
+
+        .step-node-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--gold);
+        }
+
+        .step-icon-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .step-icon-row i {
+            color: var(--gold);
+            font-size: 0.9rem;
+        }
+
+        .process-step h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 10px;
+        }
+
+        .process-step p {
+            font-size: 0.85rem;
+            color: var(--text-body);
+            line-height: 1.7;
+        }
+
+        /* ═══════════════════════════════════════
+           TRUST STRIP
+        ═══════════════════════════════════════ */
+        .trust-strip {
+            position: relative;
+            z-index: 1;
+            max-width: 1180px;
+            margin: 0 auto 100px;
+            padding: 0 60px;
+        }
+
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: var(--navy-border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        .trust-item {
+            background: var(--midnight-3);
+            padding: 40px 30px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .trust-item:hover {
+            background: var(--navy-light);
+        }
+
+        .trust-item i {
+            font-size: 1.4rem;
+            color: var(--gold);
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .trust-item strong {
+            display: block;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 6px;
+        }
+
+        .trust-item span {
+            font-size: 0.78rem;
+            color: var(--silver);
+            letter-spacing: 0.05em;
+        }
+
+        /* ═══════════════════════════════════════
+           CTA SECTION
+        ═══════════════════════════════════════ */
+        .cta-section {
+            position: relative;
+            z-index: 1;
+            padding: 0 60px 120px;
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, var(--midnight-3) 0%, var(--midnight-2) 100%);
+            border: 1px solid rgba(201, 168, 76, 0.2);
+            border-radius: var(--radius-lg);
+            padding: 80px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 50%; transform: translateX(-50%);
+            width: 60%; height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .cta-box::after {
+            content: '';
+            position: absolute;
+            top: -80px; right: -80px;
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(201,168,76,0.05), transparent 70%);
+            pointer-events: none;
+        }
+
+        .cta-box h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            font-weight: 300;
+            color: var(--white);
+            margin-bottom: 16px;
+        }
+
+        .cta-box h2 em {
+            font-style: italic;
+            color: var(--gold-light);
+        }
+
+        .cta-box p {
+            font-size: 0.95rem;
+            color: var(--text-body);
+            max-width: 480px;
+            margin: 0 auto 48px;
+            line-height: 1.8;
+        }
+
+        .cta-actions {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Buttons */
+        .btn-gold {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 40px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: var(--midnight);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 100px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-gold::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .btn-gold:hover::before { opacity: 1; }
+        .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(201,168,76,0.25); }
+        .btn-gold span { position: relative; z-index: 1; }
+        .btn-gold i { position: relative; z-index: 1; }
+
+        .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 40px;
+            background: transparent;
+            color: var(--off-white);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 400;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 100px;
+            border: 1px solid var(--navy-border);
+            transition: var(--transition);
+        }
+
+        .btn-ghost:hover {
+            border-color: rgba(201,168,76,0.4);
+            color: var(--gold-light);
+            transform: translateY(-3px);
+        }
+
+        /* ═══════════════════════════════════════
+           FOOTER BAR
+        ═══════════════════════════════════════ */
+        .site-footer {
+            position: relative;
+            z-index: 1;
+            border-top: 1px solid var(--navy-border);
+            padding: 30px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-copy {
+            font-size: 0.78rem;
+            color: var(--silver-dim);
+            letter-spacing: 0.05em;
+        }
+
+        .footer-copy span { color: var(--gold); }
+
+        .footer-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .footer-links a {
+            font-size: 0.75rem;
+            color: var(--silver-dim);
+            text-decoration: none;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover { color: var(--gold); }
+
+        /* ═══════════════════════════════════════
+           ANIMATIONS
+        ═══════════════════════════════════════ */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ═══════════════════════════════════════
+           RESPONSIVE
+        ═══════════════════════════════════════ */
+        @media (max-width: 1024px) {
+            .cards-grid { grid-template-columns: 1fr 1fr; }
+            .process-timeline { grid-template-columns: 1fr; gap: 40px; }
+            .process-timeline::before { display: none; }
+            .trust-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .site-nav { padding: 16px 24px; }
+            .payment-hero { padding: 140px 24px 80px; }
+            .payment-section { padding: 0 24px 80px; }
+            .process-section { padding: 0 24px; }
+            .trust-strip { padding: 0 24px; }
+            .cta-section { padding: 0 24px 80px; }
+            .cta-box { padding: 50px 30px; }
+            .cta-box h2 { font-size: 2rem; }
+            .site-footer { padding: 24px; flex-direction: column; gap: 16px; text-align: center; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .trust-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .trust-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body class="payment-section">
+
+<!-- Ambient background -->
+<div class="bg-canvas">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+</div>
+
+<!-- Navigation -->
+<nav class="site-nav">
+    <a href="#" class="nav-logo">Studio<span>.</span></a>
+    <a href="./Website.html" class="nav-back">
+        <i class="fas fa-arrow-left"></i>
+        Հետ դեպի փաթեթներ
+    </a>
+</nav>
+
+<!-- Hero -->
+<section class="payment-hero">
+    <div class="hero-eyebrow">Վճարման Համակարգ</div>
+    <h1 class="hero-title">Ճկուն <em>Վճարման</em><br>Տարբերակներ</h1>
+    <p class="hero-subtitle">Մենք առաջարկում ենք 3 հարմար տարբերակ ձեր բիզնեսի համար — ճկուն, թափանցիկ և անվտանգ:</p>
+    <div class="gold-divider"><div class="divider-diamond"></div></div>
+</section>
+
+<!-- Payment Cards -->
+<section class="payment-section">
+    <div class="cards-grid">
+
+        <!-- Card 1: 50/50 -->
+        <div class="method-card">
+            <div class="card-icon-wrap">
+                <i class="fas fa-balance-scale"></i>
+            </div>
+            <div class="card-number">01 / 03</div>
+            <h3>50/50 Տարբերակ</h3>
+            <p>Կանխավճար 50% աշխատանքը սկսելուց առաջ, և մնացած 50%-ը՝ կայքը ամբողջությամբ պատրաստ լինելուց և հանձնելուց հետո:</p>
+            <div class="card-highlight">
+                <i class="fas fa-shield-alt"></i>
+                Ապահովված — ռիսկ չկա
+            </div>
+        </div>
+
+        <!-- Card 2: Monthly — Featured -->
+        <div class="method-card featured">
+            <div class="featured-badge">Ամենատարածված</div>
+            <div class="card-icon-wrap">
+                <i class="fas fa-calendar-alt"></i>
+            </div>
+            <div class="card-number">02 / 03</div>
+            <h3>Ամսական Վճարում</h3>
+            <p>Բաժանեք կայքի արժեքը 3-ից 6 ամիսների վրա: Հարմար է սկսնակ բիզնեսների համար, ովքեր ցանկանում են կառավարել ֆինանսները:</p>
+            <div class="card-highlight">
+                <i class="fas fa-chart-line"></i>
+                Ճկուն — 3–6 ամիս
+            </div>
+        </div>
+
+        <!-- Card 3: Full payment -->
+        <div class="method-card">
+            <div class="card-icon-wrap">
+                <i class="fas fa-rocket"></i>
+            </div>
+            <div class="card-number">03 / 03</div>
+            <h3>Ամբողջական Վճարում</h3>
+            <p>Վճարելով միանգամից 100%՝ դուք ստանում եք 10% զեղչ ընդհանուր արժեքից, ինչպես նաև անվճար տեխնիկական սպասարկում:</p>
+            <div class="card-highlight">
+                <i class="fas fa-star"></i>
+                10% զեղչ + անվճար սպասարկում
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Process Timeline -->
+<section class="process-section">
+    <div class="section-label">
+        <h3>Ինչպե՞ս է կատարվում <em>գործընթացը</em></h3>
+        <p>Երեք պարզ քայլ — թափանցիկ և արդյունավետ</p>
+    </div>
+
+    <div class="process-timeline">
+        <div class="process-step">
+            <div class="step-node"><span class="step-node-number">I</span></div>
+            <div class="step-icon-row"><i class="fas fa-file-signature"></i></div>
+            <h4>Պայմանագրի կնքում</h4>
+            <p>Ձևակերպում ենք բոլոր պայմանները թղթի վրա՝ ապահովելով ձեր ու մեր շահերը:</p>
+        </div>
+        <div class="process-step">
+            <div class="step-node"><span class="step-node-number">II</span></div>
+            <div class="step-icon-row"><i class="fas fa-file-invoice-dollar"></i></div>
+            <h4>Հաշիվ-ապրանքագրի ուղարկում</h4>
+            <p>Ստանում եք մանրամասն հաշիվ-ապրանքագիր ամեն ծառայության արժեքով:</p>
+        </div>
+        <div class="process-step">
+            <div class="step-node"><span class="step-node-number">III</span></div>
+            <div class="step-icon-row"><i class="fas fa-university"></i></div>
+            <h4>Օնլայն կամ Բանկային Փոխանցում</h4>
+            <p>Վճարումը կատարվում է հարմար ձեզ ձևով՝ օնլայն կամ բանկային փոխանցմամբ:</p>
+        </div>
+    </div>
+</section>
+
+<!-- Trust Strip -->
+<section class="trust-strip" style="padding-top: 80px;">
+    <div class="trust-grid">
+        <div class="trust-item">
+            <i class="fas fa-lock"></i>
+            <strong>Անվտանգ Վճարումներ</strong>
+            <span>SSL ծածկագրված</span>
+        </div>
+        <div class="trust-item">
+            <i class="fas fa-handshake"></i>
+            <strong>Պայմանագրային Երաշխիք</strong>
+            <span>Ամրագրված փաստաթղթով</span>
+        </div>
+        <div class="trust-item">
+            <i class="fas fa-undo-alt"></i>
+            <strong>Վերադարձի Քաղաքականություն</strong>
+            <span>14 օր վերանայման ժամկետ</span>
+        </div>
+        <div class="trust-item">
+            <i class="fas fa-headset"></i>
+            <strong>Աջակցություն 24/7</strong>
+            <span>Մեսենջեր կամ զանգ</span>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="cta-box">
+        <h2>Պատրա՞ստ եք սկսել <em>ձեր նախագիծը</em></h2>
+        <p>Ընտրեք ձեզ հարմար վճարման տարբերակը և մեկնարկեք ձեր բիզնեսի թվային ճամփորդությունը:</p>
+        <div class="cta-actions">
+            <a href="#" class="btn-gold">
+                <span>Կապ հաստատել</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+            <a href="./Website.html" class="btn-ghost">
+                <i class="fas fa-arrow-left"></i>
+                Դեպի փաթեթներ
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer">
+    <div class="footer-copy">© 2025 Studio<span>.</span> — Բոլոր իրավունքները պաշտպանված են</div>
+    <div class="footer-links">
+        <a href="#">Գաղտնիություն</a>
+        <a href="#">Պայմաններ</a>
+        <a href="#">Կապ</a>
+    </div>
+</footer>
+
+</body>
+</html>

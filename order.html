@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Պատվիրել Կայք — Premium Digital Agency</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* ═══════════════════════════════════════════
+           CSS CUSTOM PROPERTIES — DARK LUXURY PALETTE
+        ═══════════════════════════════════════════ */
+        :root {
+            --navy:       #050d1a;
+            --navy-mid:   #0a1628;
+            --navy-light: #0f2040;
+            --navy-card:  #0d1e35;
+            --gold:       #c9a84c;
+            --gold-light: #e2c97e;
+            --gold-pale:  #f5e9c8;
+            --champagne:  #f0dfa0;
+            --white:      #ffffff;
+            --muted:      #8899b0;
+            --border:     rgba(201,168,76,0.18);
+            --border-soft:rgba(255,255,255,0.06);
+            --glow:       rgba(201,168,76,0.15);
+
+            --font-display: 'Cormorant Garamond', Georgia, serif;
+            --font-body:    'DM Sans', sans-serif;
+
+            --radius-sm:  8px;
+            --radius-md:  16px;
+            --radius-lg:  24px;
+            --radius-xl:  32px;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ═══════════════════════════════════════════
+           RESET & BASE
+        ═══════════════════════════════════════════ */
+        *, *::before, *::after {
+            margin: 0; padding: 0;
+            box-sizing: border-box;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--navy);
+            color: var(--white);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ═══════════════════════════════════════════
+           ANIMATED BACKGROUND
+        ═══════════════════════════════════════════ */
+        .bg-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .bg-canvas::before {
+            content: '';
+            position: absolute;
+            width: 900px; height: 900px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+            top: -300px; left: -200px;
+            animation: drift1 18s ease-in-out infinite alternate;
+        }
+
+        .bg-canvas::after {
+            content: '';
+            position: absolute;
+            width: 700px; height: 700px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(10,50,120,0.3) 0%, transparent 70%);
+            bottom: -200px; right: -100px;
+            animation: drift2 22s ease-in-out infinite alternate;
+        }
+
+        .bg-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(201,168,76,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(201,168,76,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        @keyframes drift1 {
+            from { transform: translate(0,0) scale(1); }
+            to   { transform: translate(80px, 60px) scale(1.1); }
+        }
+        @keyframes drift2 {
+            from { transform: translate(0,0) scale(1); }
+            to   { transform: translate(-60px, -40px) scale(1.08); }
+        }
+
+        /* ═══════════════════════════════════════════
+           HEADER / NAV
+        ═══════════════════════════════════════════ */
+        header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            padding: 0 40px;
+            background: rgba(5,13,26,0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-soft);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-mark {
+            width: 38px; height: 38px;
+            border: 1.5px solid var(--gold);
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 1px;
+        }
+
+        .logo-text {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--white);
+            letter-spacing: 0.5px;
+        }
+
+        .logo-text span { color: var(--gold); }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--muted);
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0;
+            width: 0; height: 1px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover { color: var(--gold); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .nav-cta {
+            padding: 10px 24px;
+            background: transparent;
+            border: 1px solid var(--gold);
+            border-radius: var(--radius-sm);
+            color: var(--gold) !important;
+            font-size: 0.8rem !important;
+            letter-spacing: 1px !important;
+            text-transform: uppercase !important;
+            transition: var(--transition) !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--gold) !important;
+            color: var(--navy) !important;
+        }
+
+        .nav-cta::after { display: none !important; }
+
+        .mobile-menu-icon {
+            display: none;
+            background: none; border: none;
+            color: var(--white); font-size: 1.4rem;
+            cursor: pointer;
+        }
+
+        /* ═══════════════════════════════════════════
+           HERO SECTION
+        ═══════════════════════════════════════════ */
+        .hero {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 40px 80px;
+        }
+
+        .hero-content {
+            max-width: 760px;
+            animation: fadeUp 1s ease both;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 18px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 32px;
+            background: rgba(201,168,76,0.05);
+        }
+
+        .hero-badge i { font-size: 0.6rem; }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 7vw, 5.5rem);
+            font-weight: 300;
+            line-height: 1.1;
+            color: var(--white);
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 em {
+            font-style: normal;
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            color: var(--muted);
+            line-height: 1.8;
+            max-width: 540px;
+            margin: 0 auto 48px;
+            font-weight: 300;
+        }
+
+        .hero-scroll {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: var(--muted);
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 60px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .hero-scroll i { font-size: 1rem; color: var(--gold); }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(6px); }
+        }
+
+        /* ═══════════════════════════════════════════
+           TRUST STRIP
+        ═══════════════════════════════════════════ */
+        .trust-strip {
+            position: relative;
+            z-index: 1;
+            border-top: 1px solid var(--border-soft);
+            border-bottom: 1px solid var(--border-soft);
+            padding: 28px 40px;
+            background: rgba(10,22,40,0.6);
+            backdrop-filter: blur(10px);
+        }
+
+        .trust-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .trust-item i {
+            font-size: 1.2rem;
+            color: var(--gold);
+        }
+
+        .trust-item-text strong {
+            display: block;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .trust-item-text span {
+            font-size: 0.75rem;
+            color: var(--muted);
+            letter-spacing: 0.5px;
+        }
+
+        /* ═══════════════════════════════════════════
+           PACKAGES SECTION
+        ═══════════════════════════════════════════ */
+        .packages-section {
+            position: relative;
+            z-index: 1;
+            padding: 120px 40px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 16px;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-display);
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            font-weight: 300;
+            color: var(--white);
+            line-height: 1.2;
+        }
+
+        .section-header h2 em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .packages-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+        }
+
+        .pkg-card {
+            background: var(--navy-card);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-lg);
+            padding: 36px 28px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .pkg-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .pkg-card:hover { 
+            border-color: var(--border);
+            transform: translateY(-6px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4), 0 0 40px var(--glow);
+        }
+
+        .pkg-card:hover::before { transform: scaleX(1); }
+
+        .pkg-card.featured {
+            border-color: var(--gold);
+            background: linear-gradient(135deg, var(--navy-card), rgba(201,168,76,0.05));
+        }
+
+        .pkg-card.featured::before { transform: scaleX(1); }
+
+        .pkg-badge {
+            position: absolute;
+            top: 20px; right: 20px;
+            padding: 4px 12px;
+            background: var(--gold);
+            color: var(--navy);
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 999px;
+        }
+
+        .pkg-icon {
+            width: 52px; height: 52px;
+            background: rgba(201,168,76,0.08);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.3rem;
+            color: var(--gold);
+            margin-bottom: 24px;
+        }
+
+        .pkg-name {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+
+        .pkg-desc {
+            font-size: 0.83rem;
+            color: var(--muted);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .pkg-select-btn {
+            width: 100%;
+            padding: 10px;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--gold);
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .pkg-select-btn:hover,
+        .pkg-card.selected .pkg-select-btn {
+            background: var(--gold);
+            color: var(--navy);
+            border-color: var(--gold);
+        }
+
+        /* ═══════════════════════════════════════════
+           ORDER FORM SECTION
+        ═══════════════════════════════════════════ */
+        .order-section {
+            position: relative;
+            z-index: 1;
+            padding: 40px 40px 120px;
+        }
+
+        .form-wrapper {
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        .form-card {
+            background: var(--navy-card);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-xl);
+            padding: 52px 52px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+        }
+
+        .form-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        /* Step indicator */
+        .step-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 44px;
+            gap: 0;
+        }
+
+        .step-dot {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--border-soft);
+            display: flex; align-items: center; justify-content: center;
+            font-family: var(--font-display);
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--muted);
+            transition: var(--transition);
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-dot.active {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--navy);
+            box-shadow: 0 0 20px rgba(201,168,76,0.4);
+        }
+
+        .step-dot.done {
+            background: rgba(201,168,76,0.15);
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .step-line {
+            width: 80px; height: 1px;
+            background: var(--border-soft);
+            position: relative;
+        }
+
+        .step-line-fill {
+            position: absolute;
+            top: 0; left: 0;
+            height: 1px;
+            width: 0%;
+            background: var(--gold);
+            transition: width 0.5s ease;
+        }
+
+        .step-line-fill.filled { width: 100%; }
+
+        /* Form title */
+        .form-title {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .form-title h2 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 300;
+            color: var(--white);
+            line-height: 1.2;
+        }
+
+        .form-title h2 span { color: var(--gold); font-weight: 600; }
+
+        .form-title p {
+            margin-top: 8px;
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        /* Form group */
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            margin-bottom: 10px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-sm);
+            color: var(--white);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            transition: var(--transition);
+            outline: none;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(136,153,176,0.6);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--gold);
+            background: rgba(201,168,76,0.04);
+            box-shadow: 0 0 0 3px rgba(201,168,76,0.08);
+        }
+
+        .form-group select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c9a84c' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            padding-right: 44px;
+            cursor: pointer;
+        }
+
+        .form-group select option {
+            background: var(--navy-mid);
+            color: var(--white);
+        }
+
+        .form-group textarea {
+            height: 110px;
+            resize: none;
+            line-height: 1.6;
+        }
+
+        /* Input with icon */
+        .input-wrap {
+            position: relative;
+        }
+
+        .input-wrap i {
+            position: absolute;
+            left: 16px; top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted);
+            font-size: 0.9rem;
+            pointer-events: none;
+        }
+
+        .input-wrap input {
+            padding-left: 44px;
+        }
+
+        /* Selected package display */
+        .selected-pkg-display {
+            background: rgba(201,168,76,0.06);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .selected-pkg-display i { color: var(--gold); }
+        .selected-pkg-display span {
+            font-size: 0.95rem;
+            color: var(--white);
+            font-weight: 500;
+        }
+
+        /* Messenger buttons */
+        .messenger-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            margin-bottom: 14px;
+        }
+
+        .messenger-options {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 12px;
+        }
+
+        .ms-btn {
+            padding: 16px 10px;
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-md);
+            color: var(--white);
+            font-family: var(--font-body);
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            background: rgba(255,255,255,0.03);
+            letter-spacing: 0.3px;
+        }
+
+        .ms-btn i { font-size: 1.5rem; }
+
+        .ms-btn.wa { color: #25D366; border-color: rgba(37,211,102,0.2); }
+        .ms-btn.tg { color: #29b6f6; border-color: rgba(41,182,246,0.2); }
+        .ms-btn.vb { color: #7360f2; border-color: rgba(115,96,242,0.2); }
+
+        .ms-btn:hover {
+            transform: translateY(-4px);
+        }
+
+        .ms-btn.wa:hover {
+            background: rgba(37,211,102,0.1);
+            border-color: rgba(37,211,102,0.5);
+            box-shadow: 0 12px 30px rgba(37,211,102,0.15);
+        }
+
+        .ms-btn.tg:hover {
+            background: rgba(41,182,246,0.1);
+            border-color: rgba(41,182,246,0.5);
+            box-shadow: 0 12px 30px rgba(41,182,246,0.15);
+        }
+
+        .ms-btn.vb:hover {
+            background: rgba(115,96,242,0.1);
+            border-color: rgba(115,96,242,0.5);
+            box-shadow: 0 12px 30px rgba(115,96,242,0.15);
+        }
+
+        .ms-sub {
+            font-size: 0.68rem;
+            opacity: 0.7;
+            font-weight: 400;
+            letter-spacing: 0;
+        }
+
+        /* Navigation buttons */
+        .form-nav {
+            display: flex;
+            gap: 14px;
+            margin-top: 32px;
+        }
+
+        .btn-back {
+            flex: 0 0 auto;
+            padding: 14px 22px;
+            background: transparent;
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-sm);
+            color: var(--muted);
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-back:hover {
+            border-color: var(--muted);
+            color: var(--white);
+        }
+
+        .btn-next {
+            flex: 1;
+            padding: 16px 32px;
+            background: linear-gradient(135deg, var(--gold), #a07830);
+            border: none;
+            border-radius: var(--radius-sm);
+            color: var(--navy);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-next::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .btn-next:hover::before { opacity: 1; }
+        .btn-next:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(201,168,76,0.3); }
+        .btn-next span, .btn-next i { position: relative; z-index: 1; }
+
+        /* Privacy note */
+        .privacy-note {
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.75rem;
+            color: var(--muted);
+        }
+
+        .privacy-note i { color: var(--gold); font-size: 0.7rem; }
+
+        /* ═══════════════════════════════════════════
+           FOOTER
+        ═══════════════════════════════════════════ */
+        footer {
+            position: relative;
+            z-index: 1;
+            border-top: 1px solid var(--border-soft);
+            padding: 40px;
+            text-align: center;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-copy {
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .footer-links a {
+            font-size: 0.8rem;
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover { color: var(--gold); }
+
+        /* ═══════════════════════════════════════════
+           ANIMATIONS
+        ═══════════════════════════════════════════ */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Step transition */
+        .step-panel {
+            animation: stepIn 0.4s ease both;
+        }
+
+        @keyframes stepIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to   { opacity: 1; transform: translateX(0); }
+        }
+
+        /* ═══════════════════════════════════════════
+           RESPONSIVE
+        ═══════════════════════════════════════════ */
+        @media (max-width: 768px) {
+            header { padding: 0 20px; }
+            .nav-links { display: none; }
+            .mobile-menu-icon { display: block; }
+
+            .nav-links.active {
+                display: flex;
+                flex-direction: column;
+                position: fixed;
+                top: 72px; left: 0; right: 0;
+                background: var(--navy-mid);
+                padding: 24px;
+                gap: 20px;
+                border-bottom: 1px solid var(--border-soft);
+            }
+
+            .hero { padding: 100px 20px 60px; }
+            .packages-section { padding: 80px 20px; }
+            .order-section { padding: 20px 20px 80px; }
+            .form-card { padding: 36px 24px; }
+            .step-line { width: 50px; }
+            .packages-grid { grid-template-columns: 1fr; }
+
+            .messenger-options {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-inner { flex-direction: column; text-align: center; }
+        }
+
+        @media (max-width: 480px) {
+            .trust-inner { flex-direction: column; gap: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient background -->
+    <div class="bg-canvas">
+        <div class="bg-grid"></div>
+    </div>
+
+    <!-- ══════════ HEADER ══════════ -->
+    <header>
+        <nav>
+            <a href="#main" class="logo">
+                <div class="logo-mark">DA</div>
+            </a>
+            <ul class="nav-links">
+      
+                <li><a href="./index.html" class="nav-cta">Հետ դեպի գլխավոր</a></li>
+            </ul>
+            <button class="mobile-menu-icon" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- ══════════ HERO ══════════ -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-circle" style="color:var(--gold);font-size:6px;"></i>
+                Premium Digital Agency · Հայաստան
+            </div>
+            <h1>Ձեր <em>Թվային</em><br>Ներկայությունը</h1>
+            <p>Մենք ստեղծում ենք կայքեր, որոնք ոչ թե պարզապես լավ են նայվում — դրանք աշխատում են ձեր բիզնեսի համար 24/7:</p>
+            <div class="hero-scroll">
+                <span>Ոլորել ներքև</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════ TRUST STRIP ══════════ -->
+    <div class="trust-strip">
+        <div class="trust-inner">
+            <div class="trust-item">
+                <i class="fas fa-award"></i>
+                <div class="trust-item-text">
+                    <strong>5+ Տարի</strong>
+                    <span>Փորձ</span>
+                </div>
+            </div>
+            <div class="trust-item">
+                <i class="fas fa-check-circle"></i>
+                <div class="trust-item-text">
+                    <strong>120+</strong>
+                    <span>Ավարտված Նախագծեր</span>
+                </div>
+            </div>
+            <div class="trust-item">
+                <i class="fas fa-star"></i>
+                <div class="trust-item-text">
+                    <strong>4.9 / 5</strong>
+                    <span>Հաճախորդների Գնահատական</span>
+                </div>
+            </div>
+            <div class="trust-item">
+                <i class="fas fa-bolt"></i>
+                <div class="trust-item-text">
+                    <strong>7–14 Օր</strong>
+                    <span>Մատուցման Ժամկետ</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════ PACKAGES ══════════ -->
+    <section class="packages-section">
+        <div class="section-header fade-up">
+            <div class="section-label">Փաթեթներ</div>
+            <h2>Ընտրեք <em>Ձեր</em> Ծրագիրը</h2>
+        </div>
+        <div class="packages-grid">
+            <div class="pkg-card fade-up" data-pkg="Landing Page" onclick="selectPackage(this)">
+                <div class="pkg-icon"><i class="fas fa-file-alt"></i></div>
+                <div class="pkg-name">Landing Page</div>
+                <div class="pkg-desc">Կատարյալ ձեր ապրանքի կամ ծառայության ներկայացման համար:</div>
+                <button class="pkg-select-btn">Ընտրել</button>
+            </div>
+            <div class="pkg-card fade-up" data-pkg="Business Start" onclick="selectPackage(this)">
+                <div class="pkg-icon"><i class="fas fa-briefcase"></i></div>
+                <div class="pkg-name">Business Start</div>
+                <div class="pkg-desc">Բիզնեսի համար հիմնական կայք բոլոր անհրաժեշտ բաժիններով:</div>
+                <button class="pkg-select-btn">Ընտրել</button>
+            </div>
+            <div class="pkg-card featured fade-up" data-pkg="Corporate" onclick="selectPackage(this)">
+                <div class="pkg-badge">Հայտնի</div>
+                <div class="pkg-icon"><i class="fas fa-building"></i></div>
+                <div class="pkg-name">Corporate</div>
+                <div class="pkg-desc">Պրոֆեսիոնալ կոռպորատիվ կայք ամբողջական ֆունկցիոնալությամբ:</div>
+                <button class="pkg-select-btn">Ընտրել</button>
+            </div>
+            <div class="pkg-card fade-up" data-pkg="E-Commerce" onclick="selectPackage(this)">
+                <div class="pkg-icon"><i class="fas fa-shopping-bag"></i></div>
+                <div class="pkg-name">E-Commerce</div>
+                <div class="pkg-desc">Ամբողջական առցանց խանութ վճարման համակարգով:</div>
+                <button class="pkg-select-btn">Ընտրել</button>
+            </div>
+            <div class="pkg-card fade-up" data-pkg="Custom Project" onclick="selectPackage(this)">
+                <div class="pkg-icon"><i class="fas fa-code"></i></div>
+                <div class="pkg-name">Custom Project</div>
+                <div class="pkg-desc">Ձեր յուրահատուկ պահանջներին հարմարեցված լուծում:</div>
+                <button class="pkg-select-btn">Ընտրել</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════ ORDER FORM ══════════ -->
+    <section class="order-section" id="order">
+        <div class="form-wrapper">
+            <div class="section-header fade-up" style="margin-bottom:48px;">
+                <div class="section-label">Պատվեր</div>
+                <h2>Սկսենք <em>Միասին</em></h2>
+            </div>
+
+            <div class="form-card fade-up">
+                <!-- Step Indicator -->
+                <div class="step-indicator">
+                    <div class="step-dot active" id="dot1">1</div>
+                    <div class="step-line">
+                        <div class="step-line-fill" id="lineFill"></div>
+                    </div>
+                    <div class="step-dot" id="dot2">2</div>
+                </div>
+
+                <!-- STEP 1 -->
+                <div id="step1" class="step-panel">
+                    <div class="form-title">
+                        <h2>Ձեր <span>Տվյալները</span></h2>
+                        <p>Մուտքագրեք ձեր անձնական տեղեկությունները</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Անուն Ազգանուն</label>
+                        <div class="input-wrap">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="userName" placeholder="Մուտքագրեք ձեր անունը" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Հեռախոսահամար</label>
+                        <div class="input-wrap">
+                            <i class="fas fa-phone"></i>
+                            <input type="tel" id="userPhone" placeholder="+374 00 00 00 00" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Ընտրված Փաթեթ</label>
+                        <select id="packageSelect">
+                            <option value="Landing Page">Landing Page</option>
+                            <option value="Business Start">Business Start</option>
+                            <option value="Corporate">Corporate</option>
+                            <option value="E-Commerce">E-Commerce</option>
+                            <option value="Custom Project">Custom Project</option>
+                        </select>
+                    </div>
+
+                    <button class="btn-next" onclick="nextStep()">
+                        <span>Հաջորդ Քայլ</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+
+                    <div class="privacy-note">
+                        <i class="fas fa-lock"></i>
+                        Ձեր տվյալները 100% գաղտնի են
+                    </div>
+                </div>
+
+                <!-- STEP 2 -->
+                <div id="step2" style="display:none;">
+                    <div class="form-title">
+                        <h2>Վերջնական <span>Մանրամասներ</span></h2>
+                        <p>Ընտրեք կապի եղանակը</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Ընտրված Փաթեթ</label>
+                        <div class="selected-pkg-display" id="selectedPkgDisplay">
+                            <i class="fas fa-box-open"></i>
+                            <span id="selectedPkgName">—</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Ձեր Բիզնեսի Ոլորտը</label>
+                        <div class="input-wrap">
+                            <i class="fas fa-industry"></i>
+                            <input type="text" id="businessType" placeholder="Օր.՝ Շինարարություն, Բժշկություն...">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Լրացուցիչ Ցանկություններ</label>
+                        <textarea id="extraNotes" placeholder="Ինչ-որ կոնկրետ ցանկություններ..."></textarea>
+                    </div>
+
+                    <div class="messenger-title">Ուղարկել Պատվերը</div>
+                    <div class="messenger-options">
+                        <button class="ms-btn wa" onclick="submitOrder('wa')">
+                            <i class="fab fa-whatsapp"></i>
+                            WhatsApp
+                            <span class="ms-sub">Արագ Պատասխան</span>
+                        </button>
+                        <button class="ms-btn tg" onclick="submitOrder('tg')">
+                            <i class="fab fa-telegram-plane"></i>
+                            Telegram
+                            <span class="ms-sub">Արագ Կապ</span>
+                        </button>
+                        <button class="ms-btn vb" onclick="submitOrder('vb')">
+                            <i class="fab fa-viber"></i>
+                            Viber
+                            <span class="ms-sub">Կոդ. Ֆայլեր</span>
+                        </button>
+                    </div>
+
+                    <div class="form-nav">
+                        <button class="btn-back" onclick="prevStep()">
+                            <i class="fas fa-arrow-left"></i>
+                            Հետ
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════ FOOTER ══════════ -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-copy">
+                © 2025 VeloStudio. Բոլոր իրավունքները պաշտպանված են:
+            </div>
+            <div class="footer-links">
+                <a href="#">Գաղտնիություն</a>
+                <a href="#">Պայմաններ</a>
+                <a href="#">Կապ</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* ═══════════ MOBILE MENU ═══════════ */
+        const mobileMenu = document.querySelector('.mobile-menu-icon');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = mobileMenu.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        /* ═══════════ PACKAGE SELECTION ═══════════ */
+        function selectPackage(card) {
+            document.querySelectorAll('.pkg-card').forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+            const pkg = card.dataset.pkg;
+            document.getElementById('packageSelect').value = pkg;
+            setTimeout(() => {
+                document.getElementById('order').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 200);
+        }
+
+        /* ═══════════ URL PARAMS ═══════════ */
+        window.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const pkg = urlParams.get('package');
+            if (pkg) {
+                const sel = document.getElementById('packageSelect');
+                sel.value = pkg;
+                const card = document.querySelector(`[data-pkg="${pkg}"]`);
+                if (card) card.classList.add('selected');
+            }
+        });
+
+        /* ═══════════ FORM STEPS ═══════════ */
+        function nextStep() {
+            const name = document.getElementById('userName').value.trim();
+            const phone = document.getElementById('userPhone').value.trim();
+
+            if (!name || !phone) {
+                shakeInput(name ? 'userPhone' : 'userName');
+                return;
+            }
+
+            const pkg = document.getElementById('packageSelect').value;
+            document.getElementById('selectedPkgName').textContent = pkg;
+
+            document.getElementById('step1').style.display = 'none';
+            const s2 = document.getElementById('step2');
+            s2.style.display = 'block';
+            s2.classList.add('step-panel');
+
+            document.getElementById('dot1').classList.remove('active');
+            document.getElementById('dot1').classList.add('done');
+            document.getElementById('dot1').innerHTML = '<i class="fas fa-check" style="font-size:0.7rem"></i>';
+            document.getElementById('dot2').classList.add('active');
+            document.getElementById('lineFill').classList.add('filled');
+        }
+
+        function prevStep() {
+            document.getElementById('step2').style.display = 'none';
+            const s1 = document.getElementById('step1');
+            s1.style.display = 'block';
+            s1.classList.add('step-panel');
+
+            document.getElementById('dot1').classList.add('active');
+            document.getElementById('dot1').classList.remove('done');
+            document.getElementById('dot1').textContent = '1';
+            document.getElementById('dot2').classList.remove('active');
+            document.getElementById('lineFill').classList.remove('filled');
+        }
+
+        function shakeInput(id) {
+            const el = document.getElementById(id);
+            el.style.borderColor = '#e05555';
+            el.style.animation = 'none';
+            el.focus();
+            setTimeout(() => {
+                el.style.borderColor = '';
+            }, 1500);
+        }
+
+        /* ═══════════ SUBMIT ═══════════ */
+        function submitOrder(platform) {
+            const name     = document.getElementById('userName').value;
+            const phone    = document.getElementById('userPhone').value;
+            const pkg      = document.getElementById('packageSelect').value;
+            const business = document.getElementById('businessType').value || 'Նշված չէ';
+            const notes    = document.getElementById('extraNotes').value || '—';
+
+            const myPhone   = '37496302233';
+            const tgUsername = 'GORMKRTCHYAN';
+
+            const message =
+                `✨ Նոր Պատվեր!\n\n` +
+                `👤 Անուն: ${name}\n` +
+                `📞 Հեռախոս: ${phone}\n` +
+                `💼 Ոլորտ: ${business}\n` +
+                `📦 Փաթեթ: ${pkg}\n` +
+                `📝 Ցանկություններ: ${notes}`;
+
+            const enc = encodeURIComponent(message);
+
+            if (platform === 'wa') {
+                window.open(`https://wa.me/${myPhone}?text=${enc}`, '_blank');
+            } else if (platform === 'tg') {
+                window.open(`https://t.me/${tgUsername}?text=${enc}`, '_blank');
+            } else if (platform === 'vb') {
+                window.open(`viber://chat?number=${myPhone}&draft=${enc}`, '_blank');
+            }
+        }
+
+        /* ═══════════ SCROLL REVEAL ═══════════ */
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((e, i) => {
+                if (e.isIntersecting) {
+                    e.target.style.transitionDelay = `${i * 0.08}s`;
+                    e.target.classList.add('visible');
+                    observer.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

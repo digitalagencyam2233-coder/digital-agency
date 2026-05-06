@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV / Resume Պատրաստում — Պրոֆեսիոնալ Դիզայն</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* ═══════════════════════════════════════════
+           DESIGN TOKENS — Dark Luxury
+        ═══════════════════════════════════════════ */
+        :root {
+            --midnight:     #050d1a;
+            --navy-deep:    #081221;
+            --navy-mid:     #0c1e38;
+            --navy-light:   #122748;
+            --navy-border:  #1a3460;
+
+            --gold:         #c9a84c;
+            --gold-light:   #e2c97e;
+            --gold-pale:    #f0e0a8;
+            --gold-dim:     rgba(201,168,76,0.15);
+
+            --white:        #f8f4ec;
+            --white-dim:    rgba(248,244,236,0.7);
+            --white-faint:  rgba(248,244,236,0.12);
+
+            --font-display: 'Cormorant Garamond', Georgia, serif;
+            --font-body:    'DM Sans', system-ui, sans-serif;
+
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* ═══════════════════════════════════════════
+           RESET & BASE
+        ═══════════════════════════════════════════ */
+        *, *::before, *::after {
+            margin: 0; padding: 0;
+            box-sizing: border-box;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--midnight);
+            color: var(--white);
+            font-family: var(--font-body);
+            font-weight: 300;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: var(--midnight); }
+        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+        /* ═══════════════════════════════════════════
+           NOISE TEXTURE OVERLAY
+        ═══════════════════════════════════════════ */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-size: 200px 200px;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.35;
+        }
+
+        /* ═══════════════════════════════════════════
+           NAVIGATION
+        ═══════════════════════════════════════════ */
+        .nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            padding: 0 48px;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(5, 13, 26, 0.75);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid rgba(201,168,76,0.08);
+            transition: background 0.4s ease;
+        }
+
+        .nav-logo {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--gold-light);
+            letter-spacing: 0.04em;
+            text-decoration: none;
+        }
+
+        .nav-logo span {
+            color: var(--white-dim);
+            font-weight: 300;
+            font-style: italic;
+        }
+
+        .nav-back {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--white-dim);
+            text-decoration: none;
+            font-size: 0.78rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-back:hover { color: var(--gold-light); }
+        .nav-back i { font-size: 0.65rem; }
+
+        /* ═══════════════════════════════════════════
+           HERO SECTION
+        ═══════════════════════════════════════════ */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 120px 48px 80px;
+        }
+
+        /* Radial glow background */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 900px;
+            height: 900px;
+            background: radial-gradient(ellipse at center,
+                rgba(201,168,76,0.06) 0%,
+                rgba(8,18,33,0.0) 65%);
+            pointer-events: none;
+        }
+
+        /* Geometric grid lines */
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(201,168,76,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(201,168,76,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 100%);
+        }
+
+        /* Corner decorations */
+        .hero-corner {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            opacity: 0.3;
+        }
+        .hero-corner--tl { top: 100px; left: 48px; border-top: 1px solid var(--gold); border-left: 1px solid var(--gold); }
+        .hero-corner--br { bottom: 80px; right: 48px; border-bottom: 1px solid var(--gold); border-right: 1px solid var(--gold); }
+
+        .hero-inner {
+            position: relative;
+            max-width: 900px;
+            text-align: center;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 0.7rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 500;
+            margin-bottom: 32px;
+            opacity: 0;
+            animation: fadeUp 0.8s var(--ease-out-expo) 0.2s forwards;
+        }
+
+        .hero-eyebrow::before,
+        .hero-eyebrow::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 1px;
+            background: var(--gold);
+            opacity: 0.5;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 7vw, 6rem);
+            font-weight: 300;
+            line-height: 1.08;
+            letter-spacing: -0.01em;
+            color: var(--white);
+            margin-bottom: 28px;
+            opacity: 0;
+            animation: fadeUp 0.9s var(--ease-out-expo) 0.35s forwards;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--gold-light);
+            font-weight: 300;
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
+            color: var(--white-dim);
+            max-width: 520px;
+            margin: 0 auto 52px;
+            font-weight: 300;
+            opacity: 0;
+            animation: fadeUp 0.9s var(--ease-out-expo) 0.5s forwards;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeUp 0.9s var(--ease-out-expo) 0.65s forwards;
+        }
+
+        /* Large scroll indicator */
+        .hero-scroll {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            color: var(--white-dim);
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: fadeUp 1s var(--ease-out-expo) 1s forwards;
+        }
+
+        .hero-scroll-line {
+            width: 1px;
+            height: 50px;
+            background: linear-gradient(var(--gold), transparent);
+            animation: scrollPulse 2.5s ease-in-out infinite;
+        }
+
+        @keyframes scrollPulse {
+            0%, 100% { opacity: 0.3; transform: scaleY(1); }
+            50% { opacity: 1; transform: scaleY(1.1); }
+        }
+
+        /* ═══════════════════════════════════════════
+           FLOATING CREDENTIAL CARDS (hero decoration)
+        ═══════════════════════════════════════════ */
+        .hero-float-cards {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .float-card {
+            position: absolute;
+            background: var(--navy-mid);
+            border: 1px solid var(--navy-border);
+            border-radius: 12px;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.78rem;
+            color: var(--white-dim);
+            backdrop-filter: blur(8px);
+            white-space: nowrap;
+        }
+
+        .float-card i {
+            color: var(--gold);
+            font-size: 1rem;
+        }
+
+        .float-card--1 {
+            top: 22%;
+            left: 6%;
+            animation: float1 6s ease-in-out infinite;
+        }
+        .float-card--2 {
+            top: 30%;
+            right: 5%;
+            animation: float2 7s ease-in-out infinite 1s;
+        }
+        .float-card--3 {
+            bottom: 22%;
+            left: 8%;
+            animation: float1 8s ease-in-out infinite 2s;
+        }
+        .float-card--4 {
+            bottom: 28%;
+            right: 7%;
+            animation: float2 6.5s ease-in-out infinite 0.5s;
+        }
+
+        @keyframes float1 {
+            0%, 100% { transform: translateY(0px) rotate(-1deg); }
+            50% { transform: translateY(-12px) rotate(0deg); }
+        }
+        @keyframes float2 {
+            0%, 100% { transform: translateY(0px) rotate(1deg); }
+            50% { transform: translateY(-10px) rotate(0deg); }
+        }
+
+        @media (max-width: 900px) {
+            .float-card { display: none; }
+        }
+
+        /* ═══════════════════════════════════════════
+           DIVIDER
+        ═══════════════════════════════════════════ */
+        .gold-divider {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            opacity: 0.3;
+        }
+
+        /* ═══════════════════════════════════════════
+           STATS BAR
+        ═══════════════════════════════════════════ */
+        .stats-bar {
+            background: var(--navy-mid);
+            border-top: 1px solid var(--navy-border);
+            border-bottom: 1px solid var(--navy-border);
+            padding: 40px 48px;
+        }
+
+        .stats-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 0 24px;
+            position: relative;
+        }
+
+        .stat-item + .stat-item::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 10%; bottom: 10%;
+            width: 1px;
+            background: var(--navy-border);
+        }
+
+        .stat-num {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 600;
+            color: var(--gold-light);
+            line-height: 1;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.72rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--white-dim);
+        }
+
+        @media (max-width: 700px) {
+            .stats-inner { grid-template-columns: repeat(2, 1fr); }
+            .stat-item + .stat-item:nth-child(3) { border-top: 1px solid var(--navy-border); }
+        }
+
+        /* ═══════════════════════════════════════════
+           WHY US SECTION
+        ═══════════════════════════════════════════ */
+        .why-section {
+            padding: 120px 48px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.68rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 500;
+            margin-bottom: 24px;
+        }
+
+        .section-tag::before {
+            content: '';
+            width: 28px; height: 1px;
+            background: var(--gold);
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.2rem, 4vw, 3.8rem);
+            font-weight: 300;
+            line-height: 1.12;
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+
+        .section-title em {
+            font-style: italic;
+            color: var(--gold-light);
+        }
+
+        .section-body {
+            color: var(--white-dim);
+            font-size: 1rem;
+            max-width: 480px;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        /* Two-column layout */
+        .why-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .why-left {}
+
+        /* Feature list */
+        .feature-list {
+            list-style: none;
+            margin-top: 52px;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 22px;
+            align-items: flex-start;
+            padding: 28px 0;
+            border-bottom: 1px solid var(--navy-border);
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: opacity 0.6s var(--ease-out-expo), transform 0.6s var(--ease-out-expo);
+        }
+
+        .feature-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .feature-item:first-child { border-top: 1px solid var(--navy-border); }
+
+        .feature-icon {
+            flex-shrink: 0;
+            width: 44px; height: 44px;
+            background: var(--gold-dim);
+            border: 1px solid rgba(201,168,76,0.2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 1rem;
+            margin-top: 2px;
+        }
+
+        .feature-text h4 {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 6px;
+            letter-spacing: 0.01em;
+        }
+
+        .feature-text p {
+            font-size: 0.87rem;
+            color: var(--white-dim);
+            line-height: 1.65;
+        }
+
+        /* Right side: Visual card */
+        .why-right {
+            position: relative;
+        }
+
+        .cv-mockup {
+            background: var(--navy-mid);
+            border: 1px solid var(--navy-border);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 60px 120px rgba(0,0,0,0.5),
+                        0 0 0 1px rgba(201,168,76,0.05);
+        }
+
+        .cv-mockup-header {
+            background: var(--navy-light);
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid var(--navy-border);
+        }
+
+        .mockup-dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+        }
+        .mockup-dot:nth-child(1) { background: #ff5f57; }
+        .mockup-dot:nth-child(2) { background: #febc2e; }
+        .mockup-dot:nth-child(3) { background: #28c840; }
+
+        .mockup-title-bar {
+            flex: 1;
+            text-align: center;
+            font-size: 0.72rem;
+            color: var(--white-dim);
+            letter-spacing: 0.08em;
+        }
+
+        .cv-mockup-body {
+            padding: 32px;
+        }
+
+        /* Simulated CV layout */
+        .sim-header {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--navy-border);
+        }
+
+        .sim-avatar {
+            width: 52px; height: 52px;
+            background: linear-gradient(135deg, var(--gold-dim), rgba(201,168,76,0.3));
+            border: 1px solid rgba(201,168,76,0.3);
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 1.2rem;
+        }
+
+        .sim-name-block {}
+
+        .sim-bar {
+            height: 10px;
+            border-radius: 4px;
+            background: var(--navy-light);
+            margin-bottom: 7px;
+        }
+
+        .sim-bar.gold { background: linear-gradient(90deg, var(--gold), var(--gold-light)); }
+        .sim-bar.w-80 { width: 80%; }
+        .sim-bar.w-60 { width: 60%; }
+        .sim-bar.w-50 { width: 50%; }
+        .sim-bar.w-40 { width: 40%; }
+        .sim-bar.w-90 { width: 90%; }
+        .sim-bar.w-70 { width: 70%; }
+        .sim-bar.w-30 { width: 30%; }
+        .sim-bar.h6 { height: 6px; }
+        .sim-bar.h4 { height: 4px; }
+
+        .sim-section-label {
+            font-size: 0.6rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 10px;
+            margin-top: 20px;
+        }
+
+        .sim-row { display: flex; gap: 10px; margin-bottom: 8px; }
+        .sim-row .sim-bar { flex: 1; margin: 0; }
+
+        /* Gold badge overlay */
+        .cv-badge {
+            position: absolute;
+            top: -16px;
+            right: -16px;
+            width: 80px; height: 80px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 30px rgba(201,168,76,0.4);
+            font-size: 0.58rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--midnight);
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        @media (max-width: 900px) {
+            .why-layout { grid-template-columns: 1fr; gap: 60px; }
+        }
+
+        /* ═══════════════════════════════════════════
+           PROCESS SECTION
+        ═══════════════════════════════════════════ */
+        .process-section {
+            background: var(--navy-mid);
+            border-top: 1px solid var(--navy-border);
+            border-bottom: 1px solid var(--navy-border);
+            padding: 120px 48px;
+        }
+
+        .process-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .process-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            position: relative;
+        }
+
+        /* Connecting line */
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 28px;
+            left: 12.5%;
+            right: 12.5%;
+            height: 1px;
+            background: linear-gradient(90deg, var(--gold) 0%, var(--gold-dim) 100%);
+            opacity: 0.4;
+        }
+
+        .process-step {
+            padding: 0 20px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s var(--ease-out-expo), transform 0.5s var(--ease-out-expo);
+        }
+
+        .process-step.visible { opacity: 1; transform: translateY(0); }
+
+        .step-num {
+            width: 56px; height: 56px;
+            background: var(--midnight);
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--gold);
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-title {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 10px;
+        }
+
+        .step-desc {
+            font-size: 0.82rem;
+            color: var(--white-dim);
+            line-height: 1.65;
+        }
+
+        @media (max-width: 700px) {
+            .process-steps { grid-template-columns: 1fr 1fr; gap: 40px; }
+            .process-steps::before { display: none; }
+        }
+
+        /* ═══════════════════════════════════════════
+           PACKAGES / PRICING
+        ═══════════════════════════════════════════ */
+        .packages-section {
+            padding: 120px 48px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .packages-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .pkg-card {
+            background: var(--navy-mid);
+            border: 1px solid var(--navy-border);
+            border-radius: 20px;
+            padding: 44px 36px;
+            position: relative;
+            transition: transform 0.35s var(--ease-out-expo), border-color 0.3s;
+            overflow: hidden;
+        }
+
+        .pkg-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(201,168,76,0.03), transparent);
+            pointer-events: none;
+        }
+
+        .pkg-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(201,168,76,0.25);
+        }
+
+        .pkg-card--featured {
+            border-color: rgba(201,168,76,0.35);
+            background: var(--navy-light);
+        }
+
+        .pkg-featured-badge {
+            position: absolute;
+            top: 0; left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            color: var(--midnight);
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            padding: 5px 20px;
+            border-radius: 0 0 10px 10px;
+        }
+
+        .pkg-icon {
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .pkg-name {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+
+        .pkg-desc {
+            font-size: 0.83rem;
+            color: var(--white-dim);
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+
+        .pkg-features {
+            list-style: none;
+            margin-bottom: 36px;
+        }
+
+        .pkg-features li {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            padding: 10px 0;
+            font-size: 0.88rem;
+            color: var(--white-dim);
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .pkg-features li i {
+            color: var(--gold);
+            font-size: 0.7rem;
+            margin-top: 5px;
+            flex-shrink: 0;
+        }
+
+        .pkg-features li.muted { opacity: 0.4; }
+        .pkg-features li.muted i { color: var(--white-dim); }
+
+        @media (max-width: 900px) {
+            .packages-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+        }
+
+        /* ═══════════════════════════════════════════
+           CTA SECTION
+        ═══════════════════════════════════════════ */
+        .cta-section {
+            padding: 0 48px 120px;
+        }
+
+        .cta-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            background: var(--navy-mid);
+            border: 1px solid var(--navy-border);
+            border-radius: 28px;
+            padding: 90px 80px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .cta-inner::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .cta-glow {
+            position: absolute;
+            top: -80px; left: 50%;
+            transform: translateX(-50%);
+            width: 500px; height: 500px;
+            background: radial-gradient(ellipse, rgba(201,168,76,0.05), transparent 65%);
+            pointer-events: none;
+        }
+
+        .cta-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3.4rem);
+            font-weight: 300;
+            color: var(--white);
+            margin-bottom: 20px;
+            line-height: 1.15;
+        }
+
+        .cta-title em { font-style: italic; color: var(--gold-light); }
+
+        .cta-subtitle {
+            color: var(--white-dim);
+            font-size: 1rem;
+            max-width: 500px;
+            margin: 0 auto 52px;
+        }
+
+        .cta-btns {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ═══════════════════════════════════════════
+           BUTTONS
+        ═══════════════════════════════════════════ */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 36px;
+            border-radius: 10px;
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.3s var(--ease-out-expo);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: var(--midnight);
+            box-shadow: 0 8px 28px rgba(201,168,76,0.3);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 40px rgba(201,168,76,0.45);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--gold-light);
+            border: 1px solid rgba(201,168,76,0.3);
+        }
+
+        .btn-outline:hover {
+            background: var(--gold-dim);
+            border-color: rgba(201,168,76,0.6);
+            transform: translateY(-3px);
+        }
+
+        /* ═══════════════════════════════════════════
+           FOOTER
+        ═══════════════════════════════════════════ */
+        .footer {
+            background: var(--navy-deep);
+            border-top: 1px solid var(--navy-border);
+            padding: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .footer-brand {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            color: var(--gold-light);
+            letter-spacing: 0.04em;
+        }
+
+        .footer-copy {
+            font-size: 0.75rem;
+            color: var(--white-faint);
+            letter-spacing: 0.06em;
+        }
+
+        /* ═══════════════════════════════════════════
+           ANIMATIONS
+        ═══════════════════════════════════════════ */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ═══════════════════════════════════════════
+           RESPONSIVE
+        ═══════════════════════════════════════════ */
+        @media (max-width: 600px) {
+            .nav { padding: 0 20px; }
+            .hero { padding: 110px 24px 80px; }
+            .why-section,
+            .process-section,
+            .packages-section,
+            .cta-section { padding-left: 24px; padding-right: 24px; }
+            .stats-bar { padding: 32px 24px; }
+            .cta-inner { padding: 60px 28px; }
+            .footer { padding: 40px 24px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ════════════════════════ NAVIGATION ════════════════════════ -->
+<nav class="nav">
+    <a class="nav-logo" href="index.html">Pro<span>Works</span></a>
+    <a class="nav-back" href="index.html">
+        <i class="fas fa-arrow-left"></i>
+        Վերադառնալ ծառայություններ
+    </a>
+</nav>
+
+<!-- ════════════════════════ HERO ════════════════════════ -->
+<section class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-corner hero-corner--tl"></div>
+    <div class="hero-corner hero-corner--br"></div>
+
+    <!-- Floating credential cards -->
+    <div class="hero-float-cards">
+        <div class="float-card float-card--1">
+            <i class="fas fa-check-circle"></i>
+            ATS-Friendly ֆորմատ
+        </div>
+        <div class="float-card float-card--2">
+            <i class="fas fa-star"></i>
+            Premium դիզայն
+        </div>
+        <div class="float-card float-card--3">
+            <i class="fas fa-globe"></i>
+            3 լեզվով հասանելի
+        </div>
+        <div class="float-card float-card--4">
+            <i class="fas fa-bolt"></i>
+            24 ժամում պատրաստ
+        </div>
+    </div>
+
+    <div class="hero-inner">
+        <div class="hero-eyebrow">Պրոֆեսիոնալ ծառայություն</div>
+        <h1 class="hero-title">
+            CV / Resume<br>
+            <em>Պատրաստում</em>
+        </h1>
+        <p class="hero-subtitle">
+            Ձեր կարիերայի ամենակարևոր փաստաթուղթը արժանի է անթերի ներկայացման։ Մենք ստեղծում ենք ռեզյումեներ, որոնք բացում են լավագույն հնարավորությունների դռները։
+        </p>
+        <div class="hero-cta-group">
+            <a href="#contact" class="btn btn-gold">
+                <i class="fas fa-paper-plane"></i>
+                Անվճար խորհրդատվություն
+            </a>
+            <a href="#packages" class="btn btn-outline">
+                Տեսնել փաթեթները
+            </a>
+        </div>
+    </div>
+
+    <div class="hero-scroll">
+        <div class="hero-scroll-line"></div>
+        scroll
+    </div>
+</section>
+
+<!-- ════════════════════════ STATS BAR ════════════════════════ -->
+<div class="stats-bar">
+    <div class="stats-inner">
+        <div class="stat-item">
+            <span class="stat-num">500+</span>
+            <span class="stat-label">Կատարված CV</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-num">97%</span>
+            <span class="stat-label">Հաճախորդի գոհունակություն</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-num">24h</span>
+            <span class="stat-label">Արագ կատարում</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-num">8+</span>
+            <span class="stat-label">Տարիների փորձ</span>
+        </div>
+    </div>
+</div>
+
+<!-- ════════════════════════ WHY US ════════════════════════ -->
+<section class="why-section">
+    <div class="why-layout">
+        <div class="why-left">
+            <div class="section-tag">Ինչու՞ մենք</div>
+            <h2 class="section-title">
+                Ձեր փորձը<br>
+                <em>արժանի է ավելիին</em>
+            </h2>
+            <p class="section-body">
+                Ձեր աշխատանքային ուղին արժանի է ներկայացվելու լավագույն լույսի ներքո՝ ժամանակակից ստանդարտներին և HR-ի ակնկալիքներին լիովին համապատասխան։
+            </p>
+
+            <ul class="feature-list" id="featureList">
+                <li class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-file-alt"></i></div>
+                    <div class="feature-text">
+                        <h4>ATS-Friendly դիզայն</h4>
+                        <p>Ստեղծում ենք ռեզյումե, որը անցնում է ավտոմատ ֆիլտրերով և հասնում HR-ի սեղանին։</p>
+                    </div>
+                </li>
+                <li class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-pen-fancy"></i></div>
+                    <div class="feature-text">
+                        <h4>Գրագետ կառուցվածք</h4>
+                        <p>Ճիշտ հաջորդականությամբ դասավորված բաժիններ, որոնք ընդգծում են Ձեր ուժեղ կողմերը։</p>
+                    </div>
+                </li>
+                <li class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-language"></i></div>
+                    <div class="feature-text">
+                        <h4>Բազմալեզու ռեզյումե</h4>
+                        <p>Հայերեն, Ռուսերեն, Անգլերեն — ճիշտ ձևաչափ ամեն շուկայի համար։</p>
+                    </div>
+                </li>
+                <li class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-image"></i></div>
+                    <div class="feature-text">
+                        <h4>Ինֆոգրաֆիկ տարրեր</h4>
+                        <p>Տեսողականորեն հմուտ ձևաչափ, որն ստեղծում է պրոֆեսիոնալ առաջին տպավորություն։</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="why-right">
+            <div class="cv-badge">Premium<br>Quality</div>
+            <div class="cv-mockup">
+                <div class="cv-mockup-header">
+                    <div class="mockup-dot"></div>
+                    <div class="mockup-dot"></div>
+                    <div class="mockup-dot"></div>
+                    <div class="mockup-title-bar">resume_final_v2.pdf</div>
+                </div>
+                <div class="cv-mockup-body">
+                    <!-- Simulated CV structure -->
+                    <div class="sim-header">
+                        <div class="sim-avatar"><i class="fas fa-user-tie"></i></div>
+                        <div class="sim-name-block" style="flex:1">
+                            <div class="sim-bar gold w-70" style="height:12px;margin-bottom:8px;"></div>
+                            <div class="sim-bar w-50 h6"></div>
+                        </div>
+                    </div>
+
+                    <div class="sim-section-label">Փորձ</div>
+                    <div class="sim-row">
+                        <div class="sim-bar w-90 h6"></div>
+                    </div>
+                    <div class="sim-row">
+                        <div class="sim-bar w-80 h4"></div>
+                    </div>
+                    <div class="sim-row">
+                        <div class="sim-bar w-60 h4"></div>
+                    </div>
+
+                    <div class="sim-section-label">Կրթություն</div>
+                    <div class="sim-row">
+                        <div class="sim-bar w-70 h6"></div>
+                    </div>
+                    <div class="sim-row">
+                        <div class="sim-bar w-50 h4"></div>
+                    </div>
+
+                    <div class="sim-section-label">Հմտություններ</div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+                        <div style="background:var(--gold-dim);border:1px solid rgba(201,168,76,0.2);border-radius:6px;padding:5px 12px;font-size:0.65rem;color:var(--gold);letter-spacing:0.08em;">Design</div>
+                        <div style="background:var(--gold-dim);border:1px solid rgba(201,168,76,0.2);border-radius:6px;padding:5px 12px;font-size:0.65rem;color:var(--gold);letter-spacing:0.08em;">Marketing</div>
+                        <div style="background:var(--gold-dim);border:1px solid rgba(201,168,76,0.2);border-radius:6px;padding:5px 12px;font-size:0.65rem;color:var(--gold);letter-spacing:0.08em;">Leadership</div>
+                        <div style="background:var(--navy-light);border-radius:6px;padding:5px 12px;font-size:0.65rem;color:var(--white-dim);letter-spacing:0.08em;">Strategy</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ════════════════════════ PROCESS ════════════════════════ -->
+<section class="process-section">
+    <div class="process-inner">
+        <div class="process-header">
+            <div class="section-tag" style="justify-content:center">Ինչպե՞ս ենք աշխատում</div>
+            <h2 class="section-title" style="text-align:center">
+                Պարզ <em>4 քայլ</em>
+            </h2>
+        </div>
+
+        <div class="process-steps" id="processSteps">
+            <div class="process-step">
+                <div class="step-num">01</div>
+                <div class="step-title">Կոնտակտ</div>
+                <p class="step-desc">Դիմում եք մեզ ցանկացած հարմար ալիքով և ստանում անվճար խորհրդատվություն։</p>
+            </div>
+            <div class="process-step">
+                <div class="step-num">02</div>
+                <div class="step-title">Ձեր տվյալները</div>
+                <p class="step-desc">Տրամադրում եք Ձեր փորձի, կրթության և հմտությունների մանրամասները։</p>
+            </div>
+            <div class="process-step">
+                <div class="step-num">03</div>
+                <div class="step-title">Ստեղծում</div>
+                <p class="step-desc">Մեր թիմը 24 ժամում պատրաստում է Ձեր անհատականացված CV-ն։</p>
+            </div>
+            <div class="process-step">
+                <div class="step-num">04</div>
+                <div class="step-title">Ստանում եք</div>
+                <p class="step-desc">Ստանում եք PDF և Word ֆայլեր, անսահմանափակ ուղղումների հնարավորությամբ։</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ════════════════════════ PACKAGES ════════════════════════ -->
+<section class="packages-section" id="packages">
+    <div class="packages-header">
+        <div class="section-tag" style="justify-content:center">Գներ</div>
+        <h2 class="section-title" style="text-align:center">
+            Ընտրեք Ձեր <em>փաթեթը</em>
+        </h2>
+    </div>
+
+    <div class="packages-grid">
+        <!-- Basic -->
+        <div class="pkg-card">
+            <i class="fas fa-leaf pkg-icon"></i>
+            <div class="pkg-name">Basic</div>
+            <p class="pkg-desc">Մաքուր, կառուցված ռեզյումե նրանց համար, ովքեր նոր են սկսում։</p>
+            <ul class="pkg-features">
+                <li><i class="fas fa-check"></i> 1 էջ CV</li>
+                <li><i class="fas fa-check"></i> ATS-Friendly դիզայն</li>
+                <li><i class="fas fa-check"></i> PDF ֆայл</li>
+                <li><i class="fas fa-check"></i> 2 անգամ ուղղում</li>
+                <li class="muted"><i class="fas fa-times"></i> Cover Letter</li>
+                <li class="muted"><i class="fas fa-times"></i> LinkedIn-ի օպտիմալացում</li>
+            </ul>
+            <a href="index.html#contact" class="btn btn-outline" style="width:100%;justify-content:center;">Ընտրել</a>
+        </div>
+
+        <!-- Pro (Featured) -->
+        <div class="pkg-card pkg-card--featured">
+            <div class="pkg-featured-badge">Ամենատարածված</div>
+            <i class="fas fa-gem pkg-icon"></i>
+            <div class="pkg-name">Professional</div>
+            <p class="pkg-desc">Ամբողջական փաթեթ կարիերայի հաջողության համար։</p>
+            <ul class="pkg-features">
+                <li><i class="fas fa-check"></i> 1–2 էջ CV</li>
+                <li><i class="fas fa-check"></i> Premium դիզայն + ինֆոգրաֆիկ</li>
+                <li><i class="fas fa-check"></i> PDF + Word ֆայլ</li>
+                <li><i class="fas fa-check"></i> Անսահմանափակ ուղղում</li>
+                <li><i class="fas fa-check"></i> Cover Letter</li>
+                <li class="muted"><i class="fas fa-times"></i> LinkedIn-ի օպտիմալացում</li>
+            </ul>
+            <a href="index.html#contact" class="btn btn-gold" style="width:100%;justify-content:center;">Ընտրել</a>
+        </div>
+
+        <!-- Elite -->
+        <div class="pkg-card">
+            <i class="fas fa-crown pkg-icon"></i>
+            <div class="pkg-name">Executive</div>
+            <p class="pkg-desc">Ամբողջական ներկայացման փաթեթ կատարյալ հնարավորությունների համար։</p>
+            <ul class="pkg-features">
+                <li><i class="fas fa-check"></i> 2–3 էջ CV + Portfolio</li>
+                <li><i class="fas fa-check"></i> Luxury կաստոմ դիզայն</li>
+                <li><i class="fas fa-check"></i> Բոլոր ֆայլ ֆորմատները</li>
+                <li><i class="fas fa-check"></i> VIP աջակցություն</li>
+                <li><i class="fas fa-check"></i> Cover Letter</li>
+                <li><i class="fas fa-check"></i> LinkedIn-ի օպտիմալացում</li>
+            </ul>
+            <a href="index.html#contact" class="btn btn-outline" style="width:100%;justify-content:center;">Ընտրել</a>
+        </div>
+    </div>
+</section>
+
+<!-- ════════════════════════ CTA ════════════════════════ -->
+<section class="cta-section" id="contact">
+    <div class="cta-inner">
+        <div class="cta-glow"></div>
+        <div class="section-tag" style="justify-content:center;margin-bottom:32px;">Սկսել հիմա</div>
+        <h2 class="cta-title">
+            Կանգնեք մի քայլ<br>
+            <em>առաջ մրցակիցներից</em>
+        </h2>
+        <p class="cta-subtitle">
+            Ձեր կարիերայի հաջորդ կարևոր քայլը սկսվում է ճիշտ ռեզյումեով։ Դիմեք հիմա և ստացեք անվճար խորհրդատվություն։
+        </p>
+        <div class="cta-btns">
+            <a href="index.html#contact" class="btn btn-gold">
+                <i class="fas fa-paper-plane"></i>
+                Անվճար խորհրդատվություն
+            </a>
+            <a href="./index.html" class="btn btn-outline">
+                <i class="fas fa-arrow-left"></i>
+                Բոլոր ծառայությունները
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ════════════════════════ FOOTER ════════════════════════ -->
+<footer class="footer">
+    <div class="footer-brand">ProWorks</div>
+    <div class="footer-copy">© 2025 · Բոլոր իրավունքները պաշտպանված են</div>
+</footer>
+
+<!-- ════════════════════════ SCRIPTS ════════════════════════ -->
+<script>
+    // Intersection Observer for scroll animations
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+            if (entry.isIntersecting) {
+                const delay = entry.target.dataset.delay || 0;
+                setTimeout(() => {
+                    entry.target.classList.add('visible');
+                }, delay);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
+
+    // Feature items — staggered
+    document.querySelectorAll('.feature-item').forEach((el, i) => {
+        el.dataset.delay = i * 100;
+        observer.observe(el);
+    });
+
+    // Process steps — staggered
+    document.querySelectorAll('.process-step').forEach((el, i) => {
+        el.dataset.delay = i * 120;
+        observer.observe(el);
+    });
+
+    // Navbar scroll tint
+    const nav = document.querySelector('.nav');
+    window.addEventListener('scroll', () => {
+        nav.style.background = window.scrollY > 60
+            ? 'rgba(5,13,26,0.95)'
+            : 'rgba(5,13,26,0.75)';
+    });
+</script>
+</body>
+</html>

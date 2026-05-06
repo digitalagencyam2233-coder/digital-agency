@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEO Օպտիմիզացիա — Առաջխաղացում</title>
+    <style>
+        /* ─── LANGUAGE SELECTOR ─── */
+        .lang-select-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .lang-select-wrap::before {
+            content: '\f0ac';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            font-size: 0.72rem;
+            color: var(--gold);
+            position: absolute;
+            left: 10px;
+            pointer-events: none;
+        }
+        #lang {
+            appearance: none;
+            background: transparent;
+            border: 1px solid var(--gold-border);
+            color: var(--text-secondary);
+            font-family: var(--body);
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            padding: 7px 28px 7px 28px;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: border-color 0.3s, color 0.3s;
+        }
+        #lang:hover, #lang:focus {
+            border-color: var(--gold);
+            color: var(--gold);
+            outline: none;
+        }
+        #lang option {
+            background: var(--midnight-2);
+            color: var(--text-primary);
+        }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --midnight: #050d1a;
+            --midnight-2: #091425;
+            --midnight-3: #0d1e35;
+            --gold: #c9a84c;
+            --gold-light: #e2c97e;
+            --gold-dim: rgba(201, 168, 76, 0.15);
+            --gold-border: rgba(201, 168, 76, 0.25);
+            --text-primary: #f0ece4;
+            --text-secondary: rgba(240, 236, 228, 0.55);
+            --text-muted: rgba(240, 236, 228, 0.3);
+            --display: 'Cormorant Garamond', serif;
+            --body: 'DM Sans', sans-serif;
+        }
+
+        *, *::before, *::after {
+            margin: 0; padding: 0;
+            box-sizing: border-box;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--midnight);
+            color: var(--text-primary);
+            font-family: var(--body);
+            font-weight: 300;
+            overflow-x: hidden;
+        }
+
+        /* ─── NOISE TEXTURE OVERLAY ─── */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.4;
+        }
+
+        /* ─── CUSTOM SCROLLBAR ─── */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: var(--midnight); }
+        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+        /* ─── NAV BAR ─── */
+        .nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            padding: 24px 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(to bottom, rgba(5,13,26,0.95) 0%, transparent 100%);
+            backdrop-filter: blur(2px);
+        }
+
+        .nav-logo {
+            font-family: var(--display);
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            text-decoration: none;
+            letter-spacing: 0.02em;
+        }
+
+        .nav-logo span { color: var(--gold); }
+
+        .nav-back {
+            font-family: var(--body);
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-back::before {
+            content: '';
+            display: block;
+            width: 28px;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-back:hover { color: var(--gold); }
+        .nav-back:hover::before { width: 42px; }
+
+        /* ─── HERO ─── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 120px 60px 80px;
+        }
+
+        /* Radial glow */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 70vw;
+            height: 70vw;
+            background: radial-gradient(ellipse at center,
+                rgba(201,168,76,0.06) 0%,
+                rgba(201,168,76,0.03) 30%,
+                transparent 70%);
+            pointer-events: none;
+        }
+
+        /* Grid lines */
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+            background-size: 80px 80px;
+            mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%);
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .hero-eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 32px;
+            opacity: 0;
+            animation: fadeUp 0.8s ease 0.2s forwards;
+        }
+
+        .hero-eyebrow-line {
+            width: 40px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .hero-eyebrow span {
+            font-size: 0.72rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 500;
+        }
+
+        .hero-title {
+            font-family: var(--display);
+            font-size: clamp(3.5rem, 8vw, 7.5rem);
+            font-weight: 300;
+            line-height: 0.95;
+            letter-spacing: -0.02em;
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeUp 0.9s ease 0.4s forwards;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--gold);
+            display: block;
+        }
+
+        .hero-subtitle {
+            max-width: 520px;
+            font-size: 1rem;
+            line-height: 1.75;
+            color: var(--text-secondary);
+            font-weight: 300;
+            margin-bottom: 56px;
+            opacity: 0;
+            animation: fadeUp 0.9s ease 0.6s forwards;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeUp 0.9s ease 0.8s forwards;
+        }
+
+        .btn-gold {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 17px 36px;
+            background: var(--gold);
+            color: var(--midnight);
+            font-family: var(--body);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 3px;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-gold::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--gold-light);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.35s ease;
+        }
+
+        .btn-gold:hover::before { transform: scaleX(1); transform-origin: left; }
+        .btn-gold span { position: relative; z-index: 1; }
+        .btn-gold i { position: relative; z-index: 1; font-size: 0.75rem; transition: transform 0.3s ease; }
+        .btn-gold:hover i { transform: translateX(4px); }
+
+        .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            border-bottom: 1px solid rgba(240,236,228,0.2);
+            padding-bottom: 2px;
+        }
+
+        .btn-ghost:hover { color: var(--text-primary); border-color: var(--text-primary); }
+
+        /* Floating number */
+        .hero-number {
+            position: absolute;
+            right: 60px;
+            bottom: 80px;
+            font-family: var(--display);
+            font-size: 22vw;
+            font-weight: 700;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(201,168,76,0.07);
+            line-height: 1;
+            user-select: none;
+            pointer-events: none;
+            animation: fadeUp 1.2s ease 1s forwards;
+            opacity: 0;
+        }
+
+        /* ─── STATS STRIP ─── */
+        .stats-strip {
+            background: var(--midnight-2);
+            border-top: 1px solid var(--gold-border);
+            border-bottom: 1px solid var(--gold-border);
+            padding: 0 60px;
+        }
+
+        .stats-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .stat-item {
+            padding: 44px 0;
+            border-right: 1px solid var(--gold-border);
+            text-align: center;
+            position: relative;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+
+        .stat-item:last-child { border-right: none; }
+        .stat-item.visible { opacity: 1; transform: translateY(0); }
+
+        .stat-number {
+            font-family: var(--display);
+            font-size: 3.2rem;
+            font-weight: 600;
+            color: var(--gold);
+            line-height: 1;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.72rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-top: 8px;
+            display: block;
+        }
+
+        /* ─── DETAILS SECTION ─── */
+        .details {
+            padding: 130px 60px;
+            position: relative;
+        }
+
+        .details::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 40vw;
+            height: 40vw;
+            background: radial-gradient(ellipse at center, rgba(201,168,76,0.05) 0%, transparent 70%);
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+
+        .details-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .section-label span {
+            font-size: 0.7rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 500;
+        }
+
+        .section-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--gold-border);
+        }
+
+        .section-heading {
+            font-family: var(--display);
+            font-size: clamp(2.8rem, 5vw, 4.5rem);
+            font-weight: 300;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 56px;
+            max-width: 600px;
+        }
+
+        .section-heading em { font-style: italic; color: var(--gold); }
+
+        .details-layout {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        /* ─── PROCESS STEPS ─── */
+        .process-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .process-item {
+            display: grid;
+            grid-template-columns: 48px 1fr;
+            gap: 24px;
+            padding: 28px 0;
+            border-bottom: 1px solid rgba(240,236,228,0.06);
+            position: relative;
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: all 0.6s ease;
+            cursor: default;
+        }
+
+        .process-item.visible { opacity: 1; transform: translateX(0); }
+        .process-item:last-child { border-bottom: none; }
+
+        .process-item::before {
+            content: '';
+            position: absolute;
+            left: 0; bottom: 0;
+            width: 0; height: 1px;
+            background: var(--gold);
+            transition: width 0.5s ease;
+        }
+
+        .process-item:hover::before { width: 100%; }
+
+        .process-num {
+            font-family: var(--display);
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--gold);
+            opacity: 0.4;
+            line-height: 1;
+            padding-top: 4px;
+            transition: opacity 0.3s ease;
+        }
+
+        .process-item:hover .process-num { opacity: 1; }
+
+        .process-content {}
+
+        .process-title {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+            letter-spacing: 0.01em;
+        }
+
+        .process-desc {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+            font-weight: 300;
+        }
+
+        /* ─── VISUAL PANEL ─── */
+        .visual-panel {
+            position: relative;
+        }
+
+        .visual-card {
+            background: var(--midnight-2);
+            border: 1px solid var(--gold-border);
+            border-radius: 4px;
+            padding: 50px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .visual-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), transparent);
+        }
+
+        /* Animated rings */
+        .rings-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 260px;
+            position: relative;
+        }
+
+        .ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid var(--gold-border);
+            animation: pulseRing 3s ease-in-out infinite;
+        }
+
+        .ring:nth-child(1) { width: 80px; height: 80px; animation-delay: 0s; }
+        .ring:nth-child(2) { width: 140px; height: 140px; animation-delay: 0.4s; opacity: 0.7; }
+        .ring:nth-child(3) { width: 200px; height: 200px; animation-delay: 0.8s; opacity: 0.4; }
+        .ring:nth-child(4) { width: 260px; height: 260px; animation-delay: 1.2s; opacity: 0.2; }
+
+        @keyframes pulseRing {
+            0%, 100% { transform: scale(1); opacity: inherit; }
+            50% { transform: scale(1.04); }
+        }
+
+        .ring-icon {
+            position: relative;
+            z-index: 2;
+            width: 70px;
+            height: 70px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ring-icon i {
+            font-size: 1.6rem;
+            color: var(--midnight);
+        }
+
+        /* Mini metrics */
+        .mini-metrics {
+            margin-top: 32px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .mini-metric {
+            background: rgba(201,168,76,0.05);
+            border: 1px solid var(--gold-border);
+            border-radius: 4px;
+            padding: 18px;
+        }
+
+        .mini-metric-val {
+            font-family: var(--display);
+            font-size: 1.9rem;
+            font-weight: 600;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .mini-metric-label {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-top: 6px;
+        }
+
+        /* ─── PILLARS SECTION ─── */
+        .pillars {
+            padding: 80px 60px 130px;
+            background: var(--midnight-2);
+            border-top: 1px solid var(--gold-border);
+            border-bottom: 1px solid var(--gold-border);
+        }
+
+        .pillars-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: var(--gold-border);
+            border: 1px solid var(--gold-border);
+            margin-top: 60px;
+        }
+
+        .pillar-card {
+            background: var(--midnight-2);
+            padding: 50px 40px;
+            position: relative;
+            overflow: hidden;
+            transition: background 0.4s ease;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .pillar-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.6s ease, transform 0.6s ease, background 0.4s ease;
+        }
+
+        .pillar-card:hover { background: var(--midnight-3); }
+
+        .pillar-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 0; height: 2px;
+            background: var(--gold);
+            transition: width 0.5s ease;
+        }
+
+        .pillar-card:hover::after { width: 100%; }
+
+        .pillar-icon {
+            width: 52px;
+            height: 52px;
+            background: var(--gold-dim);
+            border: 1px solid var(--gold-border);
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 28px;
+            transition: background 0.3s ease;
+        }
+
+        .pillar-card:hover .pillar-icon { background: var(--gold); }
+        .pillar-card:hover .pillar-icon i { color: var(--midnight); }
+
+        .pillar-icon i {
+            font-size: 1.2rem;
+            color: var(--gold);
+            transition: color 0.3s ease;
+        }
+
+        .pillar-title {
+            font-family: var(--display);
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 14px;
+            line-height: 1.2;
+        }
+
+        .pillar-desc {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            line-height: 1.75;
+            font-weight: 300;
+        }
+
+        .pillar-tag {
+            display: inline-block;
+            margin-top: 24px;
+            font-size: 0.68rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--gold);
+            border-bottom: 1px solid var(--gold-border);
+            padding-bottom: 2px;
+        }
+
+        /* ─── CTA SECTION ─── */
+        .cta {
+            padding: 130px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80vw;
+            height: 80vw;
+            background: radial-gradient(ellipse at center,
+                rgba(201,168,76,0.07) 0%,
+                transparent 65%);
+            pointer-events: none;
+        }
+
+        .cta-inner {
+            max-width: 780px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-eyebrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .cta-eyebrow::before,
+        .cta-eyebrow::after {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .cta-eyebrow span {
+            font-size: 0.7rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .cta-title {
+            font-family: var(--display);
+            font-size: clamp(3rem, 6vw, 5.5rem);
+            font-weight: 300;
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            margin-bottom: 28px;
+        }
+
+        .cta-title em { font-style: italic; color: var(--gold); }
+
+        .cta-sub {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.75;
+            font-weight: 300;
+            margin-bottom: 56px;
+            max-width: 520px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ─── FOOTER ─── */
+        .footer {
+            padding: 40px 60px;
+            border-top: 1px solid var(--gold-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .footer-logo {
+            font-family: var(--display);
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .footer-logo span { color: var(--gold); }
+
+        .footer-copy {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            letter-spacing: 0.1em;
+        }
+
+        /* ─── ANIMATIONS ─── */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 1024px) {
+            .details-layout { grid-template-columns: 1fr; }
+            .visual-panel { display: none; }
+            .stats-inner { grid-template-columns: repeat(2, 1fr); }
+            .stat-item:nth-child(2) { border-right: none; }
+            .pillars-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav, .hero, .details, .pillars, .cta, .footer {
+                padding-left: 24px;
+                padding-right: 24px;
+            }
+            .stats-strip { padding-left: 24px; padding-right: 24px; }
+            .stats-inner { grid-template-columns: 1fr 1fr; }
+            .hero-number { display: none; }
+            .hero-title { font-size: 3rem; }
+        }
+
+        @media (max-width: 480px) {
+            .stats-inner { grid-template-columns: 1fr; }
+            .stat-item { border-right: none; border-bottom: 1px solid var(--gold-border); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+    <a href="index.html" class="nav-logo">Առաջ<span>խաղ</span>ացում</a>
+    <div class="lang-select-wrap">
+        <select id="lang">
+            <option value="am">ՀԱՅ</option>
+            <option value="en">EN</option>
+            <option value="ru">RU</option>
+            <option value="ar">AR</option>
+            <option value="de">DE</option>
+            <option value="fr">FR</option>
+            <option value="hi">हिं</option>
+        </select>
+    </div>
+    <a href="index.html" class="nav-back" data-key="seo_back_link">Ծառայություններ</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-inner">
+        <div class="hero-eyebrow">
+            <div class="hero-eyebrow-line"></div>
+            <span data-key="seo_eyebrow">Ծառայություն 01 — SEO</span>
+        </div>
+        <h1 class="hero-title" data-key="seo_hero_title">
+            Դոմինացրեք<br>
+            <em>Google-ով</em>
+        </h1>
+        <p class="hero-subtitle" data-key="seo_hero_subtitle">
+            Օրգանական տրաֆիկ, բարձրակարգ դիրք, չափելի արդյունքներ։ Մենք ձեր բիզնեսը հասցնում ենք Google-ի առաջին էջ՝ երկարաժամկետ հեռանկարով։
+        </p>
+        <div class="hero-cta-group">
+            <a href="index.html#contact" class="btn-gold">
+                <span data-key="seo_cta_btn1">Անվճար Խորհրդատվություն</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+            <a href="#process" class="btn-ghost" data-key="seo_cta_btn2">Ինչպե՞ս ենք աշխատում</a>
+        </div>
+    </div>
+    <div class="hero-number">SEO</div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+    <div class="stats-inner">
+        <div class="stat-item">
+            <span class="stat-number">+340%</span>
+            <span class="stat-label" data-key="seo_stat1_label">Օրգանական տրաֆիկ</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">Top 3</span>
+            <span class="stat-label" data-key="seo_stat2_label">Google դիրքում</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">120+</span>
+            <span class="stat-label" data-key="seo_stat3_label">Հաջողված նախագծեր</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">6× ROI</span>
+            <span class="stat-label" data-key="seo_stat4_label">Ներդրումների վերադարձ</span>
+        </div>
+    </div>
+</div>
+
+<!-- DETAILS / PROCESS -->
+<section class="details" id="process">
+    <div class="details-inner">
+        <div class="section-label">
+            <span data-key="seo_methodology_label">Մեր Մեթոդաբանությունը</span>
+        </div>
+        <h2 class="section-heading" data-key="seo_process_heading">
+            Ինչպե՞ս ենք<br>
+            <em>հասնում արդյունքի</em>
+        </h2>
+
+        <div class="details-layout">
+            <ul class="process-list">
+                <li class="process-item">
+                    <span class="process-num">01</span>
+                    <div class="process-content">
+                        <div class="process-title" data-key="seo_proc1_title">Հիմնաբառերի Հետազոտություն</div>
+                        <div class="process-desc" data-key="seo_proc1_desc">Բացահայտում ենք ամենամրցակցային և ամենաշատ որոնվող հիմնաբառերը, որոնք ձեր բիզնեսին ճիշտ հաճախորդ են բերում։</div>
+                    </div>
+                </li>
+                <li class="process-item">
+                    <span class="process-num">02</span>
+                    <div class="process-content">
+                        <div class="process-title" data-key="seo_proc2_title">Տեխնիկական Օդիտ</div>
+                        <div class="process-desc" data-key="seo_proc2_desc">Page Speed, Mobile Responsiveness, Core Web Vitals — ամեն մի տեխնիկական թերությունը վերացնում ենք արմատից։</div>
+                    </div>
+                </li>
+                <li class="process-item">
+                    <span class="process-num">03</span>
+                    <div class="process-content">
+                        <div class="process-title" data-key="seo_proc3_title">Բովանդակության Ռազմավարություն</div>
+                        <div class="process-desc" data-key="seo_proc3_desc">Ստեղծում ենք SEO-ի համար օպտիմիզացված բովանդակություն, որն ու՛ Google-ին, ու՛ օգտատիրոջը արժեք է բերում։</div>
+                    </div>
+                </li>
+                <li class="process-item">
+                    <span class="process-num">04</span>
+                    <div class="process-content">
+                        <div class="process-title" data-key="seo_proc4_title">Link Building & Local SEO</div>
+                        <div class="process-desc" data-key="seo_proc4_desc">Կառուցում ենք հեղինակավոր հղումների ցանց և օպտիմիզացնում ենք ձեր տեղական ներկայությունը Google Maps-ում։</div>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="visual-panel">
+                <div class="visual-card">
+                    <div class="rings-container">
+                        <div class="ring"></div>
+                        <div class="ring"></div>
+                        <div class="ring"></div>
+                        <div class="ring"></div>
+                        <div class="ring-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                    </div>
+                    <div class="mini-metrics">
+                        <div class="mini-metric">
+                            <div class="mini-metric-val">98</div>
+                            <div class="mini-metric-label">SEO Score</div>
+                        </div>
+                        <div class="mini-metric">
+                            <div class="mini-metric-val">#1</div>
+                            <div class="mini-metric-label" data-key="seo_metric_pos">Դիրք</div>
+                        </div>
+                        <div class="mini-metric">
+                            <div class="mini-metric-val">0.8s</div>
+                            <div class="mini-metric-label">Load Time</div>
+                        </div>
+                        <div class="mini-metric">
+                            <div class="mini-metric-val">↑94%</div>
+                            <div class="mini-metric-label">CTR Growth</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PILLARS -->
+<section class="pillars">
+    <div class="pillars-inner">
+        <div class="section-label">
+            <span data-key="seo_pillars_label">Հիմնական Ուղղությունները</span>
+        </div>
+        <h2 class="section-heading" data-key="seo_pillars_heading">
+            Ամբողջական<br>
+            <em>SEO Էկոսիստեմ</em>
+        </h2>
+
+        <div class="pillars-grid">
+            <div class="pillar-card">
+                <div class="pillar-icon"><i class="fas fa-chart-line"></i></div>
+                <div class="pillar-title">On-Page SEO</div>
+                <div class="pillar-desc" data-key="seo_onpage_desc">Meta tags, H1–H6 կառուցվածք, ներքին հղումներ, schema markup — ամեն մի էջ Google-ի համար կատարյալ ձևաչափի։</div>
+                <span class="pillar-tag" data-key="seo_onpage_tag">Ամենաարագ Արդյունքը</span>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-icon"><i class="fas fa-cogs"></i></div>
+                <div class="pillar-title">Technical SEO</div>
+                <div class="pillar-desc" data-key="seo_technical_desc">Site architecture, crawl budget, Core Web Vitals, HTTPS, XML sitemaps — ձեր կայքի ողնաշարը ամրացնում ենք ամբողջությամբ։</div>
+                <span class="pillar-tag" data-key="seo_technical_tag">Հիմք</span>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-icon"><i class="fas fa-globe"></i></div>
+                <div class="pillar-title">Local SEO</div>
+                <div class="pillar-desc" data-key="seo_local_desc">Google Business Profile, local citations, review management — ձեր տեղական մրցակիցներից բարձր հայտնվեք քարտեզի վրա։</div>
+                <span class="pillar-tag" data-key="seo_local_tag">Տեղական Շուկա</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <div class="cta-inner">
+        <div class="cta-eyebrow">
+            <span data-key="seo_cta_eyebrow">Հաջորդ Քայլը</span>
+        </div>
+        <h2 class="cta-title" data-key="seo_cta_title">
+            Պատրա՞ստ եք<br>
+            <em>աճելու</em>
+        </h2>
+        <p class="cta-sub" data-key="seo_cta_sub">
+            Անվճար SEO-ի ախտորոշում ձեր կայքի համար։ Կտեսնեք կոնկրետ, թե ուր եք կանգնած հիմա և ուր կհասնեք 6 ամսում։
+        </p>
+        <div class="cta-buttons">
+            <a href="index.html#contact" class="btn-gold">
+                <span data-key="seo_cta_btn_main">Անվճար Ախտորոշում</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+            <a href="index.html" class="btn-ghost" data-key="seo_cta_btn_back">← Ծառայություններ</a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-logo">Առաջ<span>խաղ</span>ացում</div>
+    <div class="footer-copy" data-key="footer_copy">© 2025 Բոլոր իրավունքները պաշտպանված են</div>
+</footer>
+
+<script src="language.js"></script>
+<script>
+    // Wrap setLanguage to also update the page <title>
+    const _origSetLang = setLanguage;
+    setLanguage = function(lang) {
+        _origSetLang(lang);
+        if (typeof translations !== 'undefined' && translations[lang] && translations[lang]['seo_page_title']) {
+            document.title = translations[lang]['seo_page_title'];
+        }
+    };
+
+    // Intersection Observer for scroll animations
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.stat-item, .process-item, .pillar-card').forEach(el => {
+        observer.observe(el);
+    });
+
+    // Staggered delays for pillar cards
+    document.querySelectorAll('.pillar-card').forEach((card, i) => {
+        card.style.transitionDelay = `${i * 0.12}s`;
+    });
+
+    // Staggered delays for process items
+    document.querySelectorAll('.process-item').forEach((item, i) => {
+        item.style.transitionDelay = `${i * 0.1}s`;
+    });
+
+    // Staggered delays for stats
+    document.querySelectorAll('.stat-item').forEach((item, i) => {
+        item.style.transitionDelay = `${i * 0.1}s`;
+    });
+
+    // Subtle parallax on hero number
+    const heroNum = document.querySelector('.hero-number');
+    if (heroNum) {
+        window.addEventListener('scroll', () => {
+            const y = window.scrollY;
+            heroNum.style.transform = `translateY(${y * 0.15}px)`;
+        }, { passive: true });
+    }
+</script>
+
+</body>
+</html>

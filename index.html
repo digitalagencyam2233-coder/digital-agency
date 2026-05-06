@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="hy">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Agency — Թվային լուծումներ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./app.css">
+</head>
+
+<body>
+
+    <!-- ═══ MOBILE NAV DRAWER ═══ -->
+    <div class="nav-drawer" id="navDrawer">
+        <i class="fas fa-times drawer-close" id="drawerClose"></i>
+        <a href="#main" onclick="closeDrawer()" data-key="nav1">Գլխավոր</a>
+        <a href="#services" onclick="closeDrawer()" data-key="nav2">Ծառայություններ</a>
+        <a href="#pricing" onclick="closeDrawer()" data-key="nav3">Գներ</a>
+        <a href="#contact" onclick="closeDrawer()" data-key="nav4">Կապ</a>
+    </div>
+
+    <!-- ═══ HEADER ═══ -->
+    <header class="main-header" id="mainHeader">
+        <div class="container">
+            <a href="#main" class="logo">
+                <div class="logo-mark">DA</div>
+                <div class="brand-name">Digital <span>Agency</span></div>
+            </a>
+
+            <nav class="navbar">
+                <ul class="nav-links">
+                    <li><a href="#main" class="active" data-key="nav1">Գլխավոր</a></li>
+                    <li><a href="#services" data-key="nav2">Ծառայություններ</a></li>
+                    <li><a href="#pricing" data-key="nav3">Գներ</a></li>
+                    <li><a href="#contact" data-key="nav4">Կապ</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-right">
+                <div class="lang-switcher">
+                    <select id="lang">
+                        <option value="am">AM 🇦🇲</option>
+                        <option value="en">EN 🇬🇧</option>
+                        <option value="ru">RU 🇷🇺</option>
+                        <option value="ar">AR 🇦🇪</option>
+                        <option value="de">DE 🇩🇪</option>
+                        <option value="fr">FR 🇫🇷</option>
+                        <option value="hi">HI 🇮🇳</option>
+                    </select>
+                </div>
+                <a href="#contact" class="cta-nav" data-key="cta_nav">Կապ հաստատել</a>
+                <div class="mobile-menu-icon" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ═══ HERO ═══ -->
+    <section id="main" class="hero">
+        <div class="hero-grid"></div>
+        <div class="container">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <div class="hero-eyebrow">Yerevan, Armenia</div>
+                    <h1 data-key="hero_title">Թվային լուծումներ<br><em>Ձեր բիզնեսի</em><br>աճի համար</h1>
+                    <p data-key="hero_desc">Մենք ստեղծում ենք ժամանակակից կայքեր և որակյալ վիդեո բովանդակություն, որոնք օգնում են ձեզ
+                        առանձնանալ շուկայում:</p>
+                    <div class="hero-btns">
+                        <a href="#services" class="btn-primary" data-key="hero_btn1">
+                            Մեր Ծառայությունները <i class="fas fa-arrow-right" style="font-size:0.8rem"></i>
+                        </a>
+                        <a href="#contact" class="btn-secondary" data-key="hero_btn2">
+                            <i class="fas fa-phone-alt" style="font-size:0.8rem"></i> Անվճար խորհրդատվություն
+                        </a>
+                    </div>
+
+                    <div class="hero-metrics">
+                        <div class="metric-item">
+                            <div class="metric-num">120+</div>
+                            <div class="metric-label" data-key="metric1">Ավարտված նախագծեր</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-num">98%</div>
+                            <div class="metric-label" data-key="metric2">Բավարարված հաճախորդ</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-num">5★</div>
+                            <div class="metric-label" data-key="metric3">Միջին գնահատական</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="hero-badge" data-key="hero_badge">Հայաստան #1</div>
+                    <div class="hero-code-block">
+                        <div class="code-dots">
+                            <div class="code-dot"></div>
+                            <div class="code-dot"></div>
+                            <div class="code-dot"></div>
+                        </div>
+                        <div class="code-content">
+                            <div><span class="cm">// Digital Agency — Your Growth Engine</span></div>
+                            <div>&nbsp;</div>
+                            <div><span class="kw">const</span> agency = {</div>
+                            <div>&nbsp;&nbsp;name: <span class="str">"Digital Agency"</span>,</div>
+                            <div>&nbsp;&nbsp;location: <span class="str">"Yerevan, AM"</span>,</div>
+                            <div>&nbsp;&nbsp;services: [</div>
+                            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"Web Development"</span>,</div>
+                            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"SEO Optimization"</span>,</div>
+                            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"SMM Management"</span>,</div>
+                            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"Video Editing"</span></div>
+                            <div>&nbsp;&nbsp;],</div>
+                            <div>&nbsp;&nbsp;<span class="fn">deliver</span>: () =&gt; <span
+                                    class="str">"excellence"</span></div>
+                            <div>};</div>
+                            <div>&nbsp;</div>
+                            <div><span class="fn">agency</span>.<span class="fn">deliver</span>();<span class="cm"> </span></div>
+                        </div>
+                    </div>
+                    <div class="hero-stats-card">
+                        <div class="stat-icon"><i class="fas fa-rocket"></i></div>
+                        <div>
+                            <div class="stat-num">72h</div>
+                            <div class="stat-label" data-key="stat_label">Միջին հանձնման ժամ</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ SERVICES ═══ -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-title reveal">
+                <div class="section-label" data-key="services_label">Ծառայություններ</div>
+                <h2 data-key="services_title">Ամեն ինչ, ինչ <span>անհրաժեշտ է</span><br>ձեր բիզնեսին</h2>
+                <p data-key="services_desc">Մենք առաջարկում ենք ամբողջական թվային լուծումներ՝ հարմարեցված ձեր բիզնեսի կարիքներին</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card reveal reveal-delay-1">
+                    <div class="service-card-num">01</div>
+                    <div class="icon-box"><i class="fas fa-code"></i></div>
+                    <h3 data-key="s1_title">Կայքերի պատրաստում</h3>
+                    <p data-key="s1_desc">Ժամանակակից, արագ և ադապտիվ կայքերի ստեղծում զրոյից։ Ամբողջական UX/UI դիզայնից մինչև deployment։</p>
+                    <a href="./Web.html" class="service-link" data-key="see_packages">
+                        Տեսնել փաթեթները <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="service-card reveal reveal-delay-2">
+                    <div class="service-card-num">02</div>
+                    <div class="icon-box"><i class="fas fa-chart-line"></i></div>
+                    <h3 data-key="s2_title">SEO օպտիմիզացիա</h3>
+                    <p data-key="s2_desc">Կայքի առաջխաղացում Google, Yandex-ում։ Տեխնիկական SEO, բովանդակության ռազմավարություն, հղումների ստեղծում։</p>
+                    <a href="./Seo.html" class="service-link" data-key="see_packages">Տեսնել փաթեթները <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card reveal reveal-delay-3">
+                    <div class="service-card-num">03</div>
+                    <div class="icon-box"><i class="fas fa-share-alt"></i></div>
+                    <h3 data-key="s3_title">SMM կառավարում</h3>
+                    <p data-key="s3_desc">Սոցիալական մեդիայի էջերի պրոֆեսիոնալ վարում, բրենդավորված բովանդակության մշակում և նպատակային գովազդի իրականացում Instagram և Facebook հարթակներում։</p>
+                    <a href="./SMM.html" class="service-link" data-key="see_packages">Տեսնել փաթեթները <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card reveal reveal-delay-1">
+                    <div class="service-card-num">04</div>
+                    <div class="icon-box"><i class="fas fa-video"></i></div>
+                    <h3 data-key="s4_title">Վիդեո մոնտաժ</h3>
+                    <p data-key="s4_desc">Գովազդային և սոցիալական հոլովակների պրոֆեսիոնալ խմբագրում՝ color grading, motion graphics և երաժշտական ձևավորումով</p>
+                    <a href="./Video.html" class="service-link" data-key="see_packages">Տեսնել փաթեթները <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card reveal reveal-delay-2">
+                    <div class="service-card-num">05</div>
+                    <div class="icon-box"><i class="fas fa-file-invoice"></i></div>
+                    <h3 data-key="s5_title">CV / Resume</h3>
+                    <p data-key="s5_desc">Պրոֆեսիոնալ և ներկայանալի ռեզյումեների ձևավորում, որոնք կբարձրացնեն Ձեր մրցունակությունը և կհրավիրվեն գործատուների ուշադրությանը։</p>
+                    <a href="./CV.html" class="service-link" data-key="see_packages">Տեսնել փաթեթները <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card reveal reveal-delay-3">
+                    <div class="service-card-num">06</div>
+                    <div class="icon-box"><i class="fas fa-shield-alt"></i></div>
+                    <h3 data-key="s6_title">Տեխնիկական սպասարկում</h3>
+                    <p data-key="s6_desc">Ձեր կայքի անվտանգ և անխափան աշխատանքի ապահովում՝ 24/7 մոնիթորինգ, պահուստավորում (backup) և անվտանգության ապահովում։</p>
+                    <a href="./return.html" class="service-link" data-key="see_packages">Տեսնել փաթեթները <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ TRUST BAND ═══ -->
+    <div class="trust-band">
+        <div class="trust-icons">
+            <div class="trust-item"><i class="fab fa-google"></i><span>Google</span></div>
+            <div class="trust-item"><i class="fab fa-facebook"></i><span>Meta Ads</span></div>
+            <div class="trust-item"><i class="fab fa-instagram"></i><span>Instagram</span></div>
+            <div class="trust-item"><i class="fab fa-wordpress"></i><span>WordPress</span></div>
+            <div class="trust-item"><i class="fab fa-shopify"></i><span>Shopify</span></div>
+            <div class="trust-item"><i class="fab fa-figma"></i><span>Figma</span></div>
+            <div class="trust-item"><i class="fab fa-youtube"></i><span>YouTube</span></div>
+        </div>
+    </div>
+
+    <!-- ═══ PRICING ═══ -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <div class="section-title reveal">
+                <div class="section-label" data-key="pricing_label">Գնացուցակ</div>
+                <h2 data-key="pricing_title">Մատչելի <span>փաթեթներ</span></h2>
+                <p data-key="pricing_desc">Ընտրեք Ձեր բիզնեսին համապատասխան լավագույն տարբերակը։</p>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- Start -->
+                <div class="pricing-card reveal reveal-delay-1">
+                    <div class="plan-name">Start</div>
+                    <div class="price">50,000 ֏</div>
+                    <div class="price-sub" data-key="price_from">սկսած</div>
+                    <div class="pricing-divider"></div>
+                    <ul>
+                        <li><i class="fas fa-check"></i><span data-key="start_f1">Պարզ կայք (One-page)</span></li>
+                        <li><i class="fas fa-check"></i><span data-key="start_f2">Ադապտիվ դիզայն</span></li>
+                        <li><i class="fas fa-check"></i><span data-key="start_f3">Հետադարձ կապի ձև</span></li>
+                        <li class="disabled"><i class="fas fa-times"></i><span data-key="start_f4">SEO առաջխաղացում</span></li>
+                        <li class="disabled"><i class="fas fa-times"></i><span data-key="start_f5">Տեխնիկական սպասարկում</span></li>
+                    </ul>
+                    <a href="./order.html?package=Start" class="btn-pricing" data-key="order_now">Պատվիրել հիմա</a>
+                </div>
+
+                <!-- Business (featured) -->
+                <div class="pricing-card featured reveal reveal-delay-2">
+                    <div class="badge" data-key="popular_badge">Հանրաճանաչ</div>
+                    <div class="plan-name">Business</div>
+                    <div class="price">120,000 ֏</div>
+                    <div class="price-sub" data-key="price_from">սկսած</div>
+                    <div class="pricing-divider"></div>
+                    <ul>
+                        <li><i class="fas fa-check"></i><span data-key="biz_f1">Մինչև 5 էջանոց կայք</span></li>
+                        <li><i class="fas fa-check"></i><span data-key="biz_f2">Վիդեո մոնտաժ (1 հոլովակ)</span></li>
+                        <li><i class="fas fa-check"></i><span data-key="biz_f3">SEO օպտիմիզացիա</span></li>
+                        <li><i class="fas fa-check"></i><span data-key="biz_f4">1 ամսվա սպասարկում</span></li>
+                        <li><i class="fas fa-check"></i><span data-key="biz_f5">Անվճար աջակցություն</span></li>
+                    </ul>
+                    <a href="./order.html?package=Business" class="btn-pricing" data-key="order_now">Պատվիրել հիմա</a>
+                </div>
+
+                <!-- Premium -->
+                <div class="pricing-card reveal reveal-delay-3">
+                    <div class="plan-name">Premium</div>
+                    <div class="price">300,000+ ֏</div>
+                    <div class="price-sub" data-key="price_from">սկսած</div>
+                    <div class="pricing-divider"></div>
+                    <ul>
+                        <li><i class="fas fa-check"></i><span data-key="prem_f1">Լիարժեք օնլայն խանութ</span></li>
+                        <li><i class="fas fa-check"></i><span data-key="prem_f2">Անսահմանափակ էջեր</span></li>
+                        <li><i class="fas fa-check"></i><span data-key="prem_f3">Պրոֆեսիոնալ վիդեո մոնտաժ և խմբագրում</span></li>
+                        <li><i class="fas fa-check"></i><span data-key="prem_f4">Տեխնիկական աջակցություն 24/7</span></li>
+                        <li><i class="fas fa-check"></i><span data-key="prem_f5">Անձնական նախագծի կառավարիչ</span></li>
+                    </ul>
+                    <a href="./order.html?package=Premium" class="btn-pricing" data-key="see_packages">Տեսնել փաթեթները</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ CONTACT ═══ -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-title reveal">
+                <div class="section-label" data-key="contact_label">Կոնտակտ</div>
+                <h2 data-key="contact_title">Կապ <span>Մեզ հետ</span></h2>
+                <p data-key="contact_desc">Ունե՞ք հարցեր։ Գրեք մեզ, և մենք կպատասխանենք հնարավորինս սեղմ ժամկետում։</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info-side reveal">
+                    <h3 data-key="contact_h3">Սիրում ենք լսել ձեզնից։</h3>
+                    <p data-key="contact_p">Ձեզ գործնական խնայո՞ւմ է հետաքրքրում։ Մենք առաջարկում ենք կայք, վիդեո, SEO և այլ ծառայություններ։ Գրեք մեզ, և մենք կկապվենք Ձեզ հետ շուտով։</p>
+                    <div class="info-items">
+                        <div class="info-item">
+                            <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
+                            <div>
+                                <h4 data-key="phone_label">Հեռախոս</h4>
+                                <p>+374 (96) 30-22-33</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                            <div>
+                                <h4 data-key="email_label">Էլ. հասցե</h4>
+                                <p>digitalagencyam2233@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div>
+                                <h4 data-key="address_label">Հասցե</h4>
+                                <p data-key="address_val">Սպիտակ, Հայաստան</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/compnay_dg?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/profile.php?id=61582232117954" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" title="Telegram"><i class="fab fa-telegram-plane"></i></a>
+                    </div>
+                </div>
+
+                <div class="contact-form-wrap reveal reveal-delay-2">
+                    <form id="my-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label data-key="form_name">Անուն</label>
+                                <input type="text" data-placeholder="ph_name" placeholder="Ձեր անունը" required>
+                            </div>
+                            <div class="form-group">
+                                <label data-key="form_phone">Հեռախոս</label>
+                                <input type="tel" placeholder="+374 __ __ __ __">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label data-key="form_email">Էլ. հասցե</label>
+                            <input type="email" placeholder="you@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-key="form_service">Ծառայություն</label>
+                            <input type="text" data-placeholder="ph_service" placeholder="Web, SEO, Video...">
+                        </div>
+                        <div class="form-group">
+                            <label data-key="form_message">Հաղորդագրություն</label>
+                            <textarea data-placeholder="ph_message" placeholder="Նկարագրեք Ձեր նախագծի մասին…" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit" data-key="form_submit">
+                            <i class="fas fa-paper-plane" style="margin-right:10px"></i> Ուղարկել հայտ
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ FOOTER ═══ -->
+    <footer class="main-footer">
+        <div class="container" style="display:block">
+            <div class="footer-inner">
+                <div class="footer-brand">Digital <span>Agency</span></div>
+                <ul class="footer-links">
+                    <li><a href="#main" data-key="nav1">Գլխավոր</a></li>
+                    <li><a href="#services" data-key="nav2">Ծառայություններ</a></li>
+                    <li><a href="#pricing" data-key="nav3">Գներ</a></li>
+                    <li><a href="#contact" data-key="nav4">Կապ</a></li>
+                </ul>
+                <div class="social-links" style="margin:0">
+                    <a href="https://www.instagram.com/compnay_dg?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/profile.php?id=61582232117954"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-copy" data-key="footer_copy">
+                &copy; 2026 Digital Agency-ի բոլոր իրավունքները պաշտպանված են։
+            </div>
+        </div>
+    </footer>
+
+    <!-- ═══ SCRIPTS ═══ -->
+    <script src="./language.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
